@@ -1,17 +1,18 @@
 # Field Notes: a photo journal
 
-A simple photo journal built with Next.js. Each entry has a date, a place, a few photos and some short notes. Pages: home (newest entry first), one page per entry, an archive by year, and an about page. It has light and dark modes and works on phones.
+A dark, photo-first journal built with Next.js. Each story opens on a full-screen cover photo, then runs its photos uncropped at their own shape, with short notes between them. Tap any photo to view it full screen and swipe or use the arrow keys to move through the set. Pages: home (latest story and recent frames), one page per story, all stories, and about.
 
-## Make it yours
+## Add a story
 
-You can do all of this in GitHub from a phone browser: open a file, tap the pencil icon, edit, then tap **Commit changes**. Each commit rebuilds the live site in about a minute.
+You can do all of this in GitHub from a phone browser. Each commit rebuilds the live site in about a minute.
 
-1. **Your details**: `src/site.config.ts` has the journal's name, your name, the tagline, the About page text, and optional email and Instagram links.
-2. **Photos**: upload them to `public/photos/`. Phone photos are fine, but shrink them to about 2000 pixels on the long side first so pages load quickly.
-3. **Entries**: `src/data/entries.ts` holds the entries. Copy an existing entry to add one. Inside an entry, `blocks` lists what appears from top to bottom: a paragraph of text, one photo, or two photos side by side. Point each photo at its file, e.g. `src: "/photos/first-frost-1.jpg"`, and write a short `alt` description for people using screen readers.
-4. **Go live**: delete the sample entries and set `showSampleNotice: false` in `src/site.config.ts`.
+1. **Photos**: upload them to the `photos/` folder, straight from your phone. No need to resize: before each build, `scripts/photos.mjs` makes web-sized copies, turns them the right way up and removes hidden data such as GPS location. Only those copies are published; the originals in `photos/` never are.
+2. **Story**: in `src/data/entries.ts`, copy the existing entry and change it. `blocks` lists what appears from top to bottom: a paragraph of text, one photo, or two photos side by side. Point each photo at its file, e.g. `src: "/photos/my-photo.jpg"`, and write a short `alt` description for people using screen readers.
+3. **Cover**: `cover` is the full-screen photo at the top. If the screen crops off the important part, set `focus`, e.g. `"60% 50%"`.
 
-Photos without a `src` show a drawn sample picture in the style named by `scene`, so the site looks complete before your photos are in.
+## Your details
+
+`src/site.config.ts` has the journal's name, your name, the tagline, the About page text and photo, and optional email and Instagram links.
 
 ## Hosting
 
@@ -27,8 +28,9 @@ Needs Node.js 20.9 or later.
 ```bash
 npm install
 npm run dev     # http://localhost:3000
+npm run photos  # prepare photos only (dev and build do this for you)
 npm run build   # static site in out/
 npm run lint
 ```
 
-Built with Next.js 16, React 19, Tailwind CSS 4, and the Fraunces and Archivo fonts (via Fontsource).
+Built with Next.js 16, React 19, Tailwind CSS 4, sharp for the photos, and the Fraunces and Archivo fonts (via Fontsource).

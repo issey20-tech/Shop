@@ -5,25 +5,25 @@ const YEAR = new Date().getFullYear();
 
 export function Footer() {
   return (
-    <footer className="mt-24 border-t border-line">
-      <div className="wrap flex flex-col gap-3 py-8 text-sm text-muted sm:flex-row sm:items-center sm:justify-between">
-        <p>
-          © {YEAR} {site.author}. Photos may not be reused without permission.
-        </p>
-        <ul className="flex flex-wrap gap-x-5 gap-y-2">
+    <footer className="mt-32 border-t border-line">
+      <div className="mx-auto flex max-w-[1800px] flex-col gap-6 px-5 py-12 sm:flex-row sm:items-end sm:justify-between sm:px-8">
+        <div>
+          <Link href="/" className="display text-2xl">
+            {site.name}
+          </Link>
+          <p className="mt-2 text-sm text-muted">
+            Photographs © {YEAR} {site.author}. Please ask before reusing them.
+          </p>
+        </div>
+        <ul className="label flex flex-wrap gap-x-6 gap-y-3 text-muted">
+          <li><Link href="/archive/" className="hover:text-ink">Stories</Link></li>
+          <li><Link href="/about/" className="hover:text-ink">About</Link></li>
           {site.instagram && (
-            <li>
-              <a href={`https://instagram.com/${site.instagram}`} className="hover:text-ink">Instagram</a>
-            </li>
+            <li><a href={`https://instagram.com/${site.instagram}`} className="hover:text-ink">Instagram</a></li>
           )}
           {site.email && (
-            <li>
-              <a href={`mailto:${site.email}`} className="hover:text-ink">Email</a>
-            </li>
+            <li><a href={`mailto:${site.email}`} className="hover:text-ink">Email</a></li>
           )}
-          <li>
-            <Link href="/archive/" className="hover:text-ink">All entries</Link>
-          </li>
         </ul>
       </div>
     </footer>

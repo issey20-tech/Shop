@@ -8,6 +8,8 @@ export type SiteConfig = {
   description: string;
   // Paragraphs for the About page.
   about: string[];
+  // Optional photo beside the About text. The file goes in photos/ like any other.
+  aboutPhoto?: { src: string; alt: string };
   // Optional ways to reach you. Leave any of them empty ("") to hide it.
   email: string;
   instagram: string;
@@ -25,6 +27,11 @@ export const site: SiteConfig = {
   about: [
     "I'm Ibrahim. This is where I keep photos and a few notes from my trips, starting with the trek to Annapurna Base Camp in Nepal.",
   ],
+
+  aboutPhoto: {
+    src: "/photos/abc-machapuchare.jpg",
+    alt: "Ibrahim in a red vest and blue beanie on the trail, with the snowy peak of Machapuchare behind him",
+  },
 
   email: "",
   // Your Instagram username without the @, e.g. "yourname".

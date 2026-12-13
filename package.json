@@ -3,7 +3,10 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
+    "photos": "node scripts/photos.mjs",
+    "predev": "node scripts/photos.mjs",
     "dev": "next dev",
+    "prebuild": "node scripts/photos.mjs",
     "build": "next build",
     "start": "next start",
     "lint": "eslint"
@@ -22,6 +25,7 @@
     "@types/react-dom": "^19",
     "eslint": "^10",
     "eslint-config-next": "16.5.1",
+    "sharp": "^0.35.6",
     "tailwindcss": "4.3.3",
     "typescript": "^5"
   }

@@ -2,30 +2,26 @@
 // The newest date shows first. Copy an existing entry block to add one.
 //
 // slug:     a unique short name with lowercase letters, numbers and dashes.
-//           It becomes the web address, e.g. /entry/first-frost/
-// date:     "YYYY-MM-DD", or "YYYY-MM" to show just the month and year
-// cover:    the photo shown on the home page and in link previews.
+//           It becomes the web address, e.g. /entry/annapurna-base-camp/
+// date:     "YYYY-MM-DD", or "YYYY-MM" to show just the month and year.
+// cover:    the full-screen photo at the top of the entry and on the home page.
 // blocks:   the entry itself, top to bottom. Each block is one of:
 //             { text: "A paragraph." }
-//             { photo: { ... } }               one photo, full width
+//             { photo: { ... } }               one photo
 //             { photos: [{ ... }, { ... }] }    two photos side by side
 //
 // A photo looks like:
-//   { src: "/photos/first-frost-1.jpg", alt: "What's in the picture", caption: "Optional caption", shape: "landscape" }
-// Upload the photo file to public/photos/ first.
-// shape:    "landscape" (3:2, the default), "portrait" (4:5) or "square".
+//   { src: "/photos/my-photo.jpg", alt: "What's in the picture", caption: "Optional caption" }
+// Put the photo file in the photos/ folder first. Photos show at their own shape, uncropped.
 // alt:      a short description for people using screen readers. Always fill it in.
-// Without src, the site draws a sample picture in the style named by `scene`.
-
-export type Shape = "landscape" | "portrait" | "square";
-export type Scene = "dawn" | "dusk" | "sea" | "forest" | "snow" | "city" | "desert";
+// focus:    optional, for the cover only: which part to keep when the screen crops it,
+//           e.g. "60% 50%" (across, down). Default "50% 50%", the middle.
 
 export type Photo = {
-  src?: string;
+  src: string;
   alt: string;
   caption?: string;
-  shape?: Shape;
-  scene?: Scene;
+  focus?: string;
 };
 
 export type Block = { text: string } | { photo: Photo } | { photos: [Photo, Photo] };
@@ -47,7 +43,7 @@ export const entries: Entry[] = [
     date: "2026-11",
     place: "Annapurna Sanctuary, Nepal",
     summary: "The trek to Annapurna Base Camp: into the Annapurna Sanctuary, up to Mirror Lake, and sunrise on Annapurna.",
-    cover: { src: "/photos/abc-stone-walls.jpg", alt: "Ibrahim standing between two old stone walls below a huge snow-covered mountain" },
+    cover: { src: "/photos/abc-stone-walls.jpg", focus: "62% 60%", alt: "Ibrahim standing between two old stone walls below a huge snow-covered mountain" },
     blocks: [
       {
         photo: {
@@ -91,12 +87,10 @@ export const entries: Entry[] = [
           {
             src: "/photos/abc-sunrise.jpg",
             alt: "The top of a huge snowy mountain wall glowing gold at sunrise under a blue sky",
-            shape: "portrait",
           },
           {
             src: "/photos/abc-sunrise-two.jpg",
             alt: "Two trekkers in warm blue jackets standing in front of the mountains glowing gold at sunrise",
-            shape: "portrait",
           },
         ],
       },

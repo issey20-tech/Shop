@@ -1,39 +1,36 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { entriesByYear, formatDate, photoCount } from "@/lib/journal";
-import { PhotoImage } from "@/components/Photo";
+import { entriesByYear, entryPhotos, formatDate } from "@/lib/journal";
+import { CoverImg } from "@/components/Img";
 
-export const metadata: Metadata = { title: "Archive" };
+export const metadata: Metadata = { title: "Stories" };
 
-export default function ArchivePage() {
+export default function StoriesPage() {
   const years = entriesByYear();
   return (
-    <div className="wrap max-w-[900px] pt-10 md:pt-14">
-      <h1 className="serif text-[clamp(2.4rem,7vw,3.5rem)]">Archive</h1>
+    <div className="mx-auto max-w-[1800px] px-3 pt-36 sm:px-8 md:pt-44">
+      <h1 className="display px-2 text-[clamp(3rem,9vw,7rem)] sm:px-0">Stories</h1>
       {years.map(({ year, entries }) => (
-        <section key={year} className="mt-12">
-          <h2 className="border-b border-line pb-2 text-sm font-semibold uppercase tracking-[0.08em] text-muted">{year}</h2>
-          <ul>
+        <section key={year} className="mt-16 md:mt-24">
+          <h2 className="label mb-6 border-t border-line px-2 pt-6 text-muted sm:px-0">{year}</h2>
+          <div className="grid gap-3 md:grid-cols-2">
             {entries.map((e) => (
-              <li key={e.slug} className="border-b border-line">
-                <Link href={`/entry/${e.slug}/`} className="group flex items-center gap-4 py-4">
-                  <div className="aspect-square w-16 shrink-0 overflow-hidden bg-soft sm:w-20">
-                    <PhotoImage photo={e.cover} sizes="80px" />
-                  </div>
-                  <div className="min-w-0 flex-1">
-                    <p className="serif text-xl group-hover:text-accent sm:text-2xl">{e.title}</p>
-                    <p className="mt-0.5 text-sm text-muted">
-                      {e.place ? `${e.place} · ` : ""}
-                      {photoCount(e)} {photoCount(e) === 1 ? "photo" : "photos"}
-                    </p>
-                  </div>
-                  <time dateTime={e.date} className="shrink-0 text-sm text-muted">
-                    {formatDate(e.date, "short")}
-                  </time>
-                </Link>
-              </li>
+              <Link key={e.slug} href={`/entry/${e.slug}/`} className="reveal group relative block aspect-[4/3] overflow-hidden bg-soft">
+                <div className="absolute inset-0 transition-transform duration-700 group-hover:scale-[1.03]">
+                  <CoverImg photo={e.cover} sizes="(min-width: 768px) 50vw, 100vw" />
+                </div>
+                <span className="absolute inset-0 bg-linear-to-t from-black/80 via-black/5 to-transparent" />
+                <span className="absolute inset-x-0 bottom-0 p-6 text-white md:p-8">
+                  <span className="label block text-white/70">
+                    {formatDate(e.date)}
+                    {e.place && <> · {e.place}</>}
+                  </span>
+                  <span className="display mt-2 block text-[clamp(2rem,3.5vw,3.2rem)]">{e.title}</span>
+                  <span className="label mt-3 block text-white/60">{entryPhotos(e).length} photographs</span>
+                </span>
+              </Link>
             ))}
-          </ul>
+          </div>
         </section>
       ))}
     </div>

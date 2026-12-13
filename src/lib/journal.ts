@@ -1,4 +1,6 @@
-import { entries, type Block, type Entry, type Photo, type Shape } from "@/data/entries";
+import fs from "node:fs";
+import path from "node:path";
+import { entries, type Block, type Entry, type Photo } from "@/data/entries";
 
 // Newest first.
 const sorted = [...entries].sort((a, b) => b.date.localeCompare(a.date));
@@ -26,14 +28,14 @@ export function entriesByYear(): { year: string; entries: Entry[] }[] {
   return [...years].map(([year, list]) => ({ year, entries: list }));
 }
 
-export function photoCount(entry: Entry): number {
-  return entry.blocks.reduce((n, b) => n + ("photo" in b ? 1 : "photos" in b ? b.photos.length : 0), 0);
+// Every photo in an entry, in the order they appear.
+export function entryPhotos(entry: Entry): Photo[] {
+  return entry.blocks.flatMap((b) => ("photo" in b ? [b.photo] : "photos" in b ? b.photos : []));
 }
 
 // Dates are written as "YYYY-MM-DD", or "YYYY-MM" for just a month, and read in UTC so they never shift a day.
 export function formatDate(date: string, style: "long" | "short" = "long"): string {
-  const monthOnly = date.length === 7;
-  if (monthOnly) {
+  if (date.length === 7) {
     return new Intl.DateTimeFormat("en-AU", {
       month: style === "long" ? "long" : "short",
       year: "numeric",
@@ -48,10 +50,17 @@ export function formatDate(date: string, style: "long" | "short" = "long"): stri
   }).format(new Date(`${date}T00:00:00Z`));
 }
 
-export const shapeSize: Record<Shape, { width: number; height: number }> = {
-  landscape: { width: 1500, height: 1000 },
-  portrait: { width: 1200, height: 1500 },
-  square: { width: 1200, height: 1200 },
-};
+// Size and blurred preview of each photo, written by scripts/photos.mjs before every build.
+export type PhotoInfo = { width: number; height: number; blur: string };
+let infoCache: Record<string, PhotoInfo> | undefined;
 
-export type { Block, Entry, Photo, Shape };
+export function photoInfo(src: string): PhotoInfo {
+  infoCache ??= JSON.parse(fs.readFileSync(path.join(process.cwd(), "src/data/photo-info.json"), "utf8"));
+  const info = infoCache![src];
+  if (!info) {
+    throw new Error(`Photo not found: ${src}. Put the file in the photos/ folder and check the name matches exactly.`);
+  }
+  return info;
+}
+
+export type { Block, Entry, Photo };
