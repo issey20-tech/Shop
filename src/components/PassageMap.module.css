@@ -1,0 +1,47 @@
+.chart {
+  container-type: inline-size;
+  width: 100%;
+}
+.chart svg { display: block; width: 100%; height: auto; }
+.labels text {
+  fill: #203e36;
+  font: 400 36px "Fraunces Variable", Georgia, serif;
+  paint-order: stroke;
+  stroke: #f6f3ea;
+  stroke-width: 6px;
+}
+.labels text:lang(dv) { font: 400 38px "MV A Waheed", sans-serif; }
+.labels .region {
+  font: 600 16px "Archivo Variable", sans-serif;
+  text-transform: uppercase;
+  letter-spacing: .15em;
+  stroke: #c3d4c7;
+  stroke-width: 4px;
+}
+.labels .region:lang(dv) { font: 400 24px "MV Faseyha", sans-serif; letter-spacing: normal; }
+.labels text:nth-child(4) { stroke: #f6f3ea; }
+.labels .ocean { font-size: 25px; letter-spacing: .2em; fill: #68857e; }
+.labels .ocean:lang(dv) { letter-spacing: normal; font: 400 31px "MV Faseyha", sans-serif; }
+.plane { offset-distance: 52%; offset-anchor: 0 0; }
+.line { stroke-dasharray: 1; stroke-dashoffset: .48; }
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .chart { view-timeline: --travel block; }
+    .line, .plane {
+      animation: fly linear both;
+      animation-timeline: --travel;
+      animation-range: cover 20% cover 79%;
+    }
+    .line {animation-name: trace;}
+  }
+}
+@keyframes trace { from {stroke-dashoffset: .88} to {stroke-dashoffset: .12} }
+@keyframes fly { from {offset-distance: 12%} to {offset-distance: 88%} }
+@container (max-width: 600px) {
+  .labels text {font-size: 48px}
+  .labels text:lang(dv) {font-size: 52px}
+  .labels .region {font-size: 24px;letter-spacing: .08em}
+  .labels .region:lang(dv) {font-size: 32px}
+  .labels .ocean {font-size: 32px;letter-spacing: .08em}
+  .labels .ocean:lang(dv) {font-size: 38px}
+}

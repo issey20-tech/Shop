@@ -1,0 +1,44 @@
+.control {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 11px;
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0;
+  border: none;
+  color: inherit;
+  background: transparent;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.control span {
+  font: 550 10px/1.4 "Archivo Variable", sans-serif;
+  letter-spacing: .17em;
+  text-transform: uppercase;
+}
+
+.control:lang(dv) span {
+  font: 400 17px/1.5 "MV Faseyha", sans-serif;
+  letter-spacing: normal;
+}
+
+.control:disabled { opacity: .6; cursor: default; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .control[aria-pressed="true"] line {
+    transform-origin: center;
+    animation: ripple .73s ease-in-out infinite alternate;
+  }
+  .control[aria-pressed="true"] line:nth-child(even) { animation-duration: .53s; }
+}
+
+@keyframes ripple {
+  from { transform: scaleY(.35); }
+  to { transform: scaleY(1.2); }
+}
+
+@media (max-width: 639px) {
+  .control span { display: none; }
+}

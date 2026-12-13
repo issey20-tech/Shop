@@ -7,6 +7,7 @@ import { Img } from "@/components/Img";
 import { Lightbox, ViewButton, type ViewerPhoto } from "@/components/Lightbox";
 import { StoryStage, type StagePhoto, type Step } from "@/components/StoryStage";
 
+import { IslandEssay } from "@/components/IslandEssay";
 import { dhivehiTrip } from "@/data/dhivehi";
 
 const trip = dhivehiTrip.slug;
@@ -44,6 +45,10 @@ export default async function EntryPage({ params }: PageProps<"/entry/[slug]">) 
   const photos = entryPhotos(entry);
   const viewer: ViewerPhoto[] = photos.map((p) => ({ ...photoInfo(p.src), src: p.src, alt: p.alt, caption: p.caption }));
 
+  if (entry.slug === trip) {
+    return <IslandEssay entry={entry} viewer={viewer} dv={slug === trip} />;
+  }
+
   // The pinned photos: the cover first, then each photo of the story once.
   const stage: StagePhoto[] = [];
   const stageIndex = (p: (typeof photos)[number]): number => {
@@ -74,32 +79,25 @@ export default async function EntryPage({ params }: PageProps<"/entry/[slug]">) 
   const lastPhoto = steps[steps.length - 1].photo;
   for (const text of pending) steps.push({ kind: "text", text, photo: lastPhoto });
 
-  const dv = slug === trip;
-  const label = [dv ? "ޑިސެމްބަރު 2025" : formatDate(entry.date), entry.place].filter(Boolean).join(" · ");
+  const label = [formatDate(entry.date), entry.place].filter(Boolean).join(" · ");
 
   return (
-    <Lightbox dv={dv} photos={viewer}>
-      {(dv || slug === english) && (
-        <a href={`/entry/${dv ? english : trip}/`} lang={dv ? "en" : "dv"} dir={dv ? "ltr" : "rtl"}
-          className="absolute right-5 top-24 z-20 rounded-full border border-white/50 bg-black/60 px-4 py-2 text-white sm:right-10">
-          {dv ? "English" : "ދިވެހި"}
-        </a>
-      )}
-      <article className={entry.slug === trip ? "bilingual-story" : undefined} lang={dv ? "dv" : undefined} dir={dv ? "rtl" : undefined}>
-        <StoryStage dhivehi={dv} photos={stage} steps={steps} title={entry.title} label={label} summary={entry.summary} total={photos.length} />
+    <Lightbox photos={viewer}>
+      <article>
+        <StoryStage photos={stage} steps={steps} title={entry.title} label={label} summary={entry.summary} total={photos.length} />
 
         {/* Every photo whole and uncropped, to look through afterwards. */}
         <section aria-labelledby="all-photos" className="mx-auto max-w-[1800px] px-5 pt-28 sm:px-8 md:pt-40">
           <div className="flex items-baseline justify-between border-t border-line pt-6">
             <h2 id="all-photos" className="label text-ink">
-              {dv ? "ހުރިހާ ފޮޓޯތައް" : "All photographs"}
+              All photographs
             </h2>
             <p className="label text-muted">{photos.length}</p>
           </div>
           <div className="mt-10 columns-1 gap-4 sm:columns-2 lg:columns-3">
             {photos.map((p, i) => (
               <figure key={p.src} className="mb-4 break-inside-avoid">
-                <ViewButton dv={dv} index={i} label={p.alt}>
+                <ViewButton index={i} label={p.alt}>
                   <Img photo={p} sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw" className="transition-opacity hover:opacity-85" />
                 </ViewButton>
                 <figcaption className="mt-2 flex gap-3 text-[13px] leading-snug text-muted">
