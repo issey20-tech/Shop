@@ -15,7 +15,7 @@ export type SiteConfig = {
 };
 
 export const site: SiteConfig = {
-  name: "Island to the Mountains",
+  name: "Field Notes",
   author: "Ibrahim",
   // One line under the journal's name on the home page.
   tagline: "Photos and short notes from my trips.",

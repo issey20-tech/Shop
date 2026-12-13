@@ -43,10 +43,10 @@ export type Entry = {
 export const entries: Entry[] = [
   {
     slug: "annapurna-base-camp",
-    title: "Annapurna Base Camp",
+    title: "Island to the Mountains",
     date: "2026-11",
     place: "Annapurna Sanctuary, Nepal",
-    summary: "Trekking into the Annapurna Sanctuary, up to Mirror Lake and base camp, and sunrise on Annapurna.",
+    summary: "The trek to Annapurna Base Camp: into the Annapurna Sanctuary, up to Mirror Lake, and sunrise on Annapurna.",
     cover: { src: "/photos/abc-stone-walls.jpg", alt: "Ibrahim standing between two old stone walls below a huge snow-covered mountain" },
     blocks: [
       {
