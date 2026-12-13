@@ -1,4 +1,4 @@
-# Field Notes: a photo journal
+# Island to the Mountains: a photo journal
 
 A simple photo journal built with Next.js. Each entry has a date, a place, a few photos and some short notes. Pages: home (newest entry first), one page per entry, an archive by year, and an about page. It has light and dark modes and works on phones.
 
