@@ -16,7 +16,7 @@ export type SiteConfig = {
 
 export const site: SiteConfig = {
   name: "Field Notes",
-  author: "Your Name",
+  author: "Ibrahim",
   // One line under the journal's name on the home page.
   tagline: "Photographs and short notes from walks, trips and ordinary days.",
   // Used by search engines and link previews.
