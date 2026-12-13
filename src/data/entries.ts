@@ -107,13 +107,65 @@ export const entries: Entry[] = [
     ],
   },
   {
-    slug: "dehiwala-zoo",
-    title: "A Day at Dehiwala Zoo",
+    slug: "maldives-and-sri-lanka",
+    title: "Maldives to Sri Lanka",
     date: "2025-12",
-    place: "Dehiwala, Sri Lanka",
-    summary: "Shafy's day at Dehiwala Zoo, Sri Lanka's national zoo just south of Colombo: sugar cane for an elephant, macaws that eat from your hand, and a kangaroo a long way from home.",
+    place: "Hulhumalé, Maldives · Colombo, Sri Lanka",
+    summary: "Shafy's trip in December 2025: Central Park in Hulhumalé, then Colombo by tuk-tuk, the beach and the railway line, and a day at Dehiwala Zoo feeding an elephant and the macaws.",
     cover: { src: "/photos/zoo-elephant.jpg", focus: "55% 50%", alt: "Shafy filming on a phone while holding out sugar cane to an elephant's curled trunk" },
     blocks: [
+      { text: "The trip started in the Maldives, on Hulhumalé." },
+      {
+        photo: {
+          src: "/photos/mv-central-park.jpg", focus: "25% 50%",
+          alt: "Shafy standing at a wooden fence above the Central Park sign in Hulhumalé, with a tall building under construction behind",
+          caption: "Central Park, Hulhumalé.",
+        },
+      },
+      {
+        photo: {
+          src: "/photos/mv-airport.jpg", focus: "55% 50%",
+          alt: "Shafy waiting with a suitcase in the queue for immigration at Velana International Airport",
+          caption: "Immigration at Velana International Airport.",
+        },
+      },
+      { text: "Then on to Sri Lanka." },
+      {
+        photo: {
+          src: "/photos/lk-arrival.jpg",
+          alt: "Shafy standing at night under a long lit-up covered walkway, next to a blue suitcase and an orange suitcase",
+          caption: "Two suitcases, late at night.",
+        },
+      },
+      {
+        photo: {
+          src: "/photos/lk-ordering.jpg",
+          alt: "Shafy, hand on forehead, studying a menu while a waiter stands ready to take the order",
+          caption: "Deciding what to order.",
+        },
+      },
+      {
+        photo: {
+          src: "/photos/lk-tuk-tuk.jpg",
+          alt: "The view through the windscreen of a red tuk-tuk, looking at the colourful tiled Spa Ceylon building across the road",
+          caption: "By tuk-tuk through Colombo.",
+        },
+      },
+      {
+        photo: {
+          src: "/photos/lk-beach.jpg",
+          alt: "Shafy on a sandy beach checking a phone, with the sea and grey clouds behind",
+          caption: "On the beach.",
+        },
+      },
+      {
+        photo: {
+          src: "/photos/lk-railway.jpg",
+          alt: "Shafy standing between railway tracks lined with trees, beside a road",
+          caption: "Along the railway line.",
+        },
+      },
+      { text: "A day at Dehiwala Zoo, Sri Lanka's national zoo, just south of Colombo." },
       {
         photo: {
           src: "/photos/zoo-sign.jpg",
@@ -161,6 +213,21 @@ export const entries: Entry[] = [
         photo: {
           src: "/photos/zoo-sign-close.jpg", focus: "57% 50%",
           alt: "Shafy standing in front of the zoo's green wall and garden bed, below the words Sri Lanka",
+        },
+      },
+      { text: "Back at the hotel." },
+      {
+        photo: {
+          src: "/photos/lk-pool.jpg",
+          alt: "Shafy smiling in a long blue hotel swimming pool",
+          caption: "The hotel pool.",
+        },
+      },
+      {
+        photo: {
+          src: "/photos/lk-dinner.jpg",
+          alt: "Shafy at a table in a bright yellow restaurant with hanging lights and a Christmas tree, looking up from a menu",
+          caption: "Dinner, with a Christmas tree.",
         },
       },
     ],
