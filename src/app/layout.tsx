@@ -3,8 +3,6 @@ import "@fontsource-variable/archivo/wdth.css";
 import "@fontsource-variable/fraunces/full.css";
 import "./globals.css";
 import { site } from "@/site.config";
-import { Header } from "@/components/Header";
-import { Footer } from "@/components/Footer";
 import { SampleNotice } from "@/components/SampleNotice";
 
 export const metadata: Metadata = {
@@ -21,7 +19,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en-AU">
+    <html lang="en-AU" data-scroll-behavior="smooth">
       <body className="flex min-h-dvh flex-col antialiased">
         <a
           href="#main"
@@ -30,11 +28,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           Skip to content
         </a>
         <SampleNotice />
-        <Header />
         <main id="main" className="flex-1">
           {children}
         </main>
-        <Footer />
       </body>
     </html>
   );

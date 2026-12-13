@@ -1,6 +1,6 @@
 # Field Notes: a photo journal
 
-A dark, photo-first journal built with Next.js. Each story opens on a full-screen cover photo, then runs its photos uncropped at their own shape, with short notes between them. Tap any photo to view it full screen and swipe or use the arrow keys to move through the set. Pages: home (latest story and recent frames), one page per story, all stories, and about.
+A photo journal built with Next.js. Each story opens on a full-screen cover photo, then runs its photos uncropped at their own shape, with short notes between them. Tap any photo to view it full screen and swipe or use the arrow keys to move through the set. The homepage opens each story directly in English or Dhivehi. The former archive and about links now go to the homepage.
 
 ## Add a story
 
@@ -12,7 +12,7 @@ You can do all of this in GitHub from a phone browser. Each commit rebuilds the 
 
 ## Your details
 
-`src/site.config.ts` has the journal's name, your name, the tagline, the About page text and photo, and optional email and Instagram links.
+`src/site.config.ts` has the journal’s name, byline and description. Previous profile settings are retained in the source and no longer appear on a separate page.
 
 ## Hosting
 

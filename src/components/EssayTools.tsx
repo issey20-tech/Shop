@@ -37,7 +37,7 @@ export function EssayTools({ dv, other, mountain }: { dv: boolean; other?: strin
   }, [other]);
 
   return <header className="essay-tools" ref={bar} dir="ltr">
-    <Link href="/" className="essay-wordmark" lang="en">
+    <Link href="/" className="essay-wordmark" lang="en" aria-label="Field Notes · Both stories">
       <svg width="26" height="20" viewBox="0 0 26 20" fill="none" stroke="currentColor" strokeWidth="1.4" aria-hidden="true">
         <path d="M25 10H2m8-8-8 8 8 8"/>
       </svg>

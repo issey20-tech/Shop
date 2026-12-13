@@ -13,15 +13,6 @@ export function getEntry(slug: string): Entry | undefined {
   return sorted.find((e) => e.slug === slug);
 }
 
-export function entriesByYear(): { year: string; entries: Entry[] }[] {
-  const years = new Map<string, Entry[]>();
-  for (const e of sorted) {
-    const y = e.date.slice(0, 4);
-    years.set(y, [...(years.get(y) ?? []), e]);
-  }
-  return [...years].map(([year, list]) => ({ year, entries: list }));
-}
-
 // Every photo in an entry, in the order they appear.
 export function entryPhotos(entry: Entry): Photo[] {
   return entry.blocks.flatMap((b) => ("photo" in b ? [b.photo] : "photos" in b ? b.photos : []));

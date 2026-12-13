@@ -66,31 +66,6 @@ body {
     line-height: 1.4;
   }
 
-  /* Writing inside a story */
-  .prose-serif {
-    font-family: var(--font-serif);
-    font-weight: 350;
-    font-variation-settings: "opsz" 24;
-    font-size: clamp(1.2rem, 1.05rem + 0.5vw, 1.45rem);
-    line-height: 1.65;
-    color: color-mix(in srgb, var(--ink) 88%, transparent);
-  }
-
-  .navlink {
-    display: inline-flex;
-    align-items: center;
-    min-height: 44px;
-    padding-inline: 0.75rem;
-    font-size: 11.5px;
-    font-weight: 600;
-    letter-spacing: 0.2em;
-    text-transform: uppercase;
-    opacity: 0.85;
-  }
-  .navlink:hover {
-    opacity: 1;
-  }
-
   .lb-arrow {
     position: absolute;
     top: 0;
@@ -110,25 +85,6 @@ body {
       width: 3rem;
       font-size: 1.3rem;
     }
-  }
-}
-
-/* Photos ease in as they scroll into view, where the browser supports it. */
-@keyframes rise {
-  from {
-    opacity: 0;
-    transform: translateY(28px);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
-@supports (animation-timeline: view()) {
-  .reveal {
-    animation: rise linear both;
-    animation-timeline: view();
-    animation-range: entry 0% entry 35%;
   }
 }
 

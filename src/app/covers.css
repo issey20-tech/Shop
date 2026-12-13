@@ -1,0 +1,178 @@
+.journal {
+  --paper:#f6f3ea;
+  --ink:#142e29;
+  --mat:clamp(14px,1.6vw,34px);
+  --serif:"Fraunces Variable",Georgia,serif;
+  --header:clamp(76px,10.6svh,120px);
+  color:var(--ink);
+  background:var(--paper);
+  padding:0 var(--mat) var(--mat);
+  min-height:100svh;
+}
+.masthead,.masthead h1,.folio,.folio span,.editions,.editions a {
+  display:flex;
+  align-items:center;
+}
+.masthead {
+  min-height:var(--header);
+  justify-content:space-between;
+  gap:12px;
+  padding-inline:.65vw;
+}
+.masthead h1 {
+  gap:clamp(12px,1.05vw,22px);
+  font:395 clamp(34px,3.1vw,59px)/1 var(--serif);
+  letter-spacing:-.045em;
+  font-variation-settings:"opsz" 105;
+}
+.journal-mark {width:1.24em}
+.masthead p {font:380 clamp(16px,1.28vw,24px)/1.2 var(--serif);letter-spacing:-.02em}
+.masthead em {font-weight:430}
+.cover-pair {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:calc(var(--mat)*.68);
+  grid-auto-rows:max(420px,calc(100svh - var(--header) - var(--mat)));
+}
+.story-cover {
+  --pad:clamp(28px,3.3vw,84px);
+  position:relative;
+  display:flex;
+  flex-direction:column;
+  align-items:start;
+  justify-content:end;
+  isolation:isolate;
+  overflow:hidden;
+  padding:var(--pad);
+  color:#fffdf6;
+  background:#1e3644;
+}
+.story-cover.islands {background:#142e27}
+.story-cover > img {
+  object-fit:cover;
+  object-position:23% 34%;
+  z-index:-2;
+  transition:transform 1.2s cubic-bezier(.25,.65,.25,1);
+}
+.story-cover.islands > img {object-position:55% 30%}
+.story-cover::before {
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:-1;
+  background:linear-gradient(180deg,#06182e85,transparent 22%,transparent 42%,#04152848 58%,#030e1be8 100%),
+    radial-gradient(ellipse 64% 48% at 6% 78%,#0c182cee,transparent);
+}
+.story-cover.islands::before {
+  background:linear-gradient(180deg,#0218118c,transparent 19%,transparent 42%,#04110857 59%,#040f0bf2 100%),
+    linear-gradient(46deg,#041c16ac,transparent 47%);
+}
+.folio {
+  position:absolute;
+  top:calc(var(--pad)*.78);
+  left:var(--pad);
+  gap:16px;
+  font-size:11px;
+  font-weight:550;
+  letter-spacing:.2em;
+  text-transform:uppercase;
+  text-shadow:0 1px 7px #0008;
+}
+.folio span {font:italic 390 22px/1.1 var(--serif);letter-spacing:.005em;gap:16px}
+.folio span::after {content:"";height:1px;width:clamp(24px,3vw,64px);background:#ffedcf}
+.story-cover h2 {
+  font:340 min(6.21vw,10.3svh)/.97 var(--serif);
+  letter-spacing:-.03em;
+  word-spacing:.05em;
+  font-variation-settings:"opsz" 110;
+  text-shadow:0 2px 18px #0005;
+}
+.story-cover h2 em {display:block;font-weight:320}
+.story-cover h2 i {font:italic 330 .57em var(--serif);color:#ffdca9;letter-spacing:-.024em}
+.story-cover h2 em i {vertical-align:.11em;margin-right:.05em}
+.editions {gap:12px;margin-top:clamp(23px,4svh,50px)}
+.editions a {
+  justify-content:center;
+  color:var(--paper);
+  gap:15px;
+  min-width:clamp(124px,9.5vw,166px);
+  min-height:clamp(46px,5.5svh,60px);
+  padding-inline:17px;
+  border:1px solid #fffdf6ad;
+  border-radius:40px;
+  background:#0819164d;
+  transition:color .25s,background .25s;
+}
+.editions a:lang(en) {font-size:14px;font-weight:500}
+.editions a:lang(dv) {font-size:21px;line-height:1.35}
+.editions a:lang(dv) svg {transform:rotate(180deg)}
+.editions .primary-edition::after {content:"";position:absolute;inset:0}
+.editions .alternate-edition {position:relative;z-index:1}
+.editions a:focus-visible {outline:3px solid #ffcf8f;outline-offset:4px}
+.story-cover .postmark {
+  position:absolute;
+  right:calc(var(--pad)*.86);
+  bottom:calc(var(--pad)*.82);
+  width:min(8vw,12svh);
+  color:#fffdf4df;
+  transform:rotate(12deg);
+  pointer-events:none;
+}
+.story-cover .postmark text {font:550 10.5px "Archivo Variable",sans-serif;letter-spacing:2px}
+@media(hover:hover) {
+  .story-cover:has(a:hover)>img {transform:scale(1.033)}
+  .editions a:hover {color:var(--ink);background:var(--paper)}
+}
+@media (orientation:portrait) {
+  .journal {--mat:clamp(9px,2.4vw,22px);--header:clamp(58px,8.8svh,98px)}
+  .masthead {padding-inline:1.75vw}
+  .masthead h1 {font-size:clamp(26px,6.6vw,44px);gap:8px}
+  .masthead p {font-size:clamp(13px,3.4vw,20px)}
+  .cover-pair {
+    grid-template-columns:minmax(0,1fr);
+    gap:var(--mat);
+    grid-auto-rows:max(237px,calc((100svh - var(--header) - 2 * var(--mat))/2));
+  }
+  .story-cover {--pad:clamp(20px,5.5vw,50px)}
+  .story-cover > img {object-position:0 33%}
+  .story-cover.himalaya::before {
+    background:linear-gradient(180deg,#06182e99,transparent 30%,transparent 54%,#030e1bb3 100%),
+      radial-gradient(ellipse 72% 54% at 9% 72%,#061328c9,transparent);
+  }
+  .story-cover.islands > img {object-position:58% 15%}
+  .story-cover h2 {font-size:min(12.4vw,6.7svh)}
+  .folio {font-size:9px;gap:10px}
+  .folio span {font-size:18px;gap:10px}
+  .folio span::after {width:28px}
+  .editions {gap:9px;margin-top:clamp(12px,2.3svh,24px)}
+  .editions a {min-width:105px;min-height:44px;gap:10px;padding-inline:14px}
+  .editions a:lang(en) {font-size:13px}
+  .editions a:lang(dv) {font-size:20px}
+  .story-cover .postmark {width:min(18vw,9.6svh)}
+}
+@media (max-width:365px) {
+  .masthead p {text-align:right;font-size:12px}
+  .masthead em {display:block;font-size:15px}
+  .story-cover {--pad:16px}
+  .editions a {min-width:96px;padding-inline:10px}
+}
+@media (orientation:landscape) and (max-width:960px) {
+  .journal {--mat:10px;--header:60px}
+  .story-cover {--pad:20px}
+  .masthead h1 {font-size:28px}
+  .editions {gap:8px;margin-top:16px}
+  .editions a {min-width:100px;gap:10px;padding-inline:12px}
+  .story-cover .postmark {width:min(7vw,70px)}
+}
+@media (orientation:landscape) and (max-width:730px) {
+  .story-cover .postmark {display:none}
+  .story-cover {--pad:14px}
+  .editions a {min-width:92px;padding-inline:8px}
+}
+@media (orientation:landscape) and (max-height:500px) {
+  .cover-pair {grid-auto-rows:max(245px,calc(100svh - var(--header) - var(--mat)))}
+  .story-cover h2 {font-size:6vw}
+  .folio {font-size:9px;gap:10px}
+  .folio span {font-size:16px;gap:10px}
+  .story-cover .postmark {display:none}
+}

@@ -4,11 +4,8 @@ import { allEntries, entryPhotos, getEntry, photoInfo } from "@/lib/journal";
 import { PhotoEssay } from "@/components/PhotoEssay";
 import { dhivehiTrip } from "@/data/dhivehi";
 import { annapurnaDhivehi } from "@/data/annapurna-dv";
+import { alternate, editionUrl, mountain, island } from "@/lib/editions";
 
-// The original addresses remain the default language of each story.
-const mountain = "annapurna-base-camp";
-const island = dhivehiTrip.slug;
-const alternate = { [mountain]: mountain + "-dv", [island]: island + "-en" };
 const url = (slug: string) => `/entry/${slug}/`;
 
 function edition(slug: string) {
@@ -17,8 +14,8 @@ function edition(slug: string) {
   if (!original) notFound();
   const dv = slug === island || slug === alternate[mountain];
   const entry = dv ? (base === island ? dhivehiTrip : annapurnaDhivehi(original)) : original;
-  const other = slug === base ? alternate[base] : base;
-  return { entry, dv, other: other ? url(other) : undefined };
+  const other = editionUrl(base, dv ? "en" : "dv");
+  return { entry, dv, other };
 }
 
 export const dynamicParams = false;
@@ -50,5 +47,7 @@ export default async function EntryPage({ params }: PageProps<"/entry/[slug]">) 
   const { slug } = await params;
   const { entry, dv, other } = edition(slug);
   const viewer = entryPhotos(entry).map(p => ({ ...photoInfo(p.src), ...p }));
-  return <PhotoEssay entry={entry} viewer={viewer} dv={dv} other={other} />;
+  const companion = entry.slug === island ? mountain : entry.slug === mountain ? island : undefined;
+  const nextStory = companion && editionUrl(companion, dv ? "dv" : "en");
+  return <PhotoEssay entry={entry} viewer={viewer} dv={dv} other={other} nextStory={nextStory} />;
 }

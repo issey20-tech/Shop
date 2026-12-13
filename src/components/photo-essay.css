@@ -1,5 +1,3 @@
-/* This edition carries its own running header and closing contact sheet. */
-body:has(.essay) > :is(header,footer) {display:none}
 html:has(.essay) {scroll-padding-top:72px}
 .essay {
   --paper:#f6f3ea;
@@ -324,3 +322,19 @@ html:has(.essay) {scroll-padding-top:72px}
 @media(max-height:600px) and (orientation:portrait) {
   .mountain .essay-cover-text {bottom:104px}
 }
+
+.contact-paper .companion {
+  display:grid;
+  grid-template-columns:1fr auto;
+  align-items:center;
+  gap:10px 20px;
+  margin-top:clamp(48px,7vw,110px);
+  padding-block:clamp(28px,4vw,68px);
+  border-top:1px solid #f6f3ea42;
+}
+.companion span {color:#ded1ae;grid-column:1 / -1}
+.companion span:lang(en) {font-size:11px;letter-spacing:.18em;text-transform:uppercase}
+.companion strong {font:340 clamp(31px,4.4vw,86px)/1.08 var(--book);letter-spacing:-.035em;text-wrap:balance}
+.companion strong:lang(dv) {font:400 clamp(29px,4vw,64px)/1.5 var(--serif);letter-spacing:normal}
+.companion svg:lang(dv) {transform:scaleX(-1)}
+.contact-paper .companion + nav {margin-top:0}
