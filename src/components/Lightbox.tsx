@@ -8,7 +8,7 @@ export type ViewerPhoto = { src: string; alt: string; caption?: string; width: n
 export const OpenContext = createContext<(i: number) => void>(() => {});
 
 // Wraps an entry so any photo in it can open full screen.
-export function Lightbox({ photos, children }: { photos: ViewerPhoto[]; children: ReactNode }) {
+export function Lightbox({ photos, children, dv = false }: { dv?: boolean; photos: ViewerPhoto[]; children: ReactNode }) {
   const [index, setIndex] = useState<number | null>(null);
   const opener = useRef<HTMLElement | null>(null);
   const closeButton = useRef<HTMLButtonElement>(null);
@@ -51,7 +51,7 @@ export function Lightbox({ photos, children }: { photos: ViewerPhoto[]; children
         <div
           role="dialog"
           aria-modal="true"
-          aria-label="Photo viewer"
+          lang={dv ? "dv" : undefined} aria-label={dv ? "ފޮޓޯތައް" : "Photo viewer"}
           className="fixed inset-0 z-50 flex flex-col bg-black text-white"
           onTouchStart={(e) => (touchX.current = e.touches[0].clientX)}
           onTouchEnd={(e) => {
@@ -66,7 +66,7 @@ export function Lightbox({ photos, children }: { photos: ViewerPhoto[]; children
               {String(index + 1).padStart(2, "0")} / {String(count).padStart(2, "0")}
             </p>
             <button ref={closeButton} type="button" onClick={close} className="label -mr-2 min-h-11 px-2 text-white/80 hover:text-white">
-              Close ✕
+              {dv ? "ލައްޕާ" : "Close"} ✕
             </button>
           </div>
 
@@ -83,17 +83,17 @@ export function Lightbox({ photos, children }: { photos: ViewerPhoto[]; children
             />
             {count > 1 && (
               <>
-                <button type="button" onClick={() => step(-1)} aria-label="Previous photo" className="lb-arrow left-0">
+                <button type="button" onClick={() => step(-1)} aria-label={dv ? "ކުރީ ފޮޓޯ" : "Previous photo"} className="lb-arrow left-0">
                   ←
                 </button>
-                <button type="button" onClick={() => step(1)} aria-label="Next photo" className="lb-arrow right-0">
+                <button type="button" onClick={() => step(1)} aria-label={dv ? "ދެން އޮތް ފޮޓޯ" : "Next photo"} className="lb-arrow right-0">
                   →
                 </button>
               </>
             )}
           </div>
 
-          <p className="min-h-14 px-4 py-4 text-center text-sm text-white/70 sm:px-6">{photo.caption ?? ""}</p>
+          <p dir="auto" lang={dv ? "dv" : undefined} className="min-h-14 px-4 py-4 text-center text-sm text-white/70 sm:px-6">{photo.caption ?? ""}</p>
 
           {/* Load the next and previous photos so stepping through is instant. */}
           <div className="hidden" aria-hidden="true">
@@ -109,10 +109,10 @@ export function Lightbox({ photos, children }: { photos: ViewerPhoto[]; children
 }
 
 // Makes a photo open in the viewer when clicked.
-export function ViewButton({ index, label, children }: { index: number; label: string; children: ReactNode }) {
+export function ViewButton({ index, label, children, dv = false }: { dv?: boolean; index: number; label: string; children: ReactNode }) {
   const open = useContext(OpenContext);
   return (
-    <button type="button" onClick={() => open(index)} aria-label={`View full screen: ${label}`} className="block w-full cursor-zoom-in">
+    <button type="button" onClick={() => open(index)} aria-label={dv ? `މުޅި ފޮޓޯ ބަލާލާ ${label}` : `View full screen: ${label}`} className="block w-full cursor-zoom-in">
       {children}
     </button>
   );

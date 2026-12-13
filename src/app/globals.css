@@ -140,3 +140,24 @@ body {
     transition: none !important;
   }
 }
+
+:lang(dv) {
+  font-family: "Noto Sans Thaana", sans-serif;
+  letter-spacing: normal;
+  line-height: 1.9;
+}
+article:lang(dv) :is(.label, .display, .prose-serif) {
+  font-family: inherit;
+  letter-spacing: normal;
+  line-height: 1.8;
+}
+article:lang(dv) h1.display {
+  font-size: clamp(1.75rem, 5vw, 5rem);
+  max-width: 22ch;
+  line-height: 1.5;
+}
+article:lang(dv) [data-step="0"] {
+  height: auto;
+  min-height: 100svh;
+  padding-top: 10rem;
+}

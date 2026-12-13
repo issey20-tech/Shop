@@ -7,16 +7,25 @@ import { Img } from "@/components/Img";
 import { Lightbox, ViewButton, type ViewerPhoto } from "@/components/Lightbox";
 import { StoryStage, type StagePhoto, type Step } from "@/components/StoryStage";
 
+import { dhivehiTrip } from "@/data/dhivehi";
+import "@fontsource/noto-sans-thaana/400.css";
+
+const trip = dhivehiTrip.slug;
+const english = trip + "-en";
+function story(slug: string) {
+  return slug === trip ? dhivehiTrip : getEntry(slug === english ? trip : slug);
+}
+
 // Every entry page is built ahead of time; unknown entries show the 404 page.
 export const dynamicParams = false;
 
 export function generateStaticParams() {
-  return allEntries().map((e) => ({ slug: e.slug }));
+  return [...allEntries().map((e) => ({ slug: e.slug })), { slug: english }];
 }
 
 export async function generateMetadata({ params }: PageProps<"/entry/[slug]">): Promise<Metadata> {
   const { slug } = await params;
-  const e = getEntry(slug);
+  const e = story(slug);
   if (!e) return {};
   const file = e.cover.src.replace(/^\/photos\//, "").replace(/\.[a-z0-9]+$/i, "");
   return {
@@ -28,9 +37,9 @@ export async function generateMetadata({ params }: PageProps<"/entry/[slug]">): 
 
 export default async function EntryPage({ params }: PageProps<"/entry/[slug]">) {
   const { slug } = await params;
-  const entry = getEntry(slug);
+  const entry = story(slug);
   if (!entry) notFound();
-  const { newer, older } = neighbours(slug);
+  const { newer, older } = neighbours(entry.slug);
   const next = older ?? newer;
 
   const photos = entryPhotos(entry);
@@ -66,25 +75,32 @@ export default async function EntryPage({ params }: PageProps<"/entry/[slug]">) 
   const lastPhoto = steps[steps.length - 1].photo;
   for (const text of pending) steps.push({ kind: "text", text, photo: lastPhoto });
 
-  const label = [formatDate(entry.date), entry.place].filter(Boolean).join(" · ");
+  const dv = slug === trip;
+  const label = [dv ? "ޑިސެމްބަރު 2025" : formatDate(entry.date), entry.place].filter(Boolean).join(" · ");
 
   return (
-    <Lightbox photos={viewer}>
-      <article>
-        <StoryStage photos={stage} steps={steps} title={entry.title} label={label} summary={entry.summary} total={photos.length} />
+    <Lightbox dv={dv} photos={viewer}>
+      {(dv || slug === english) && (
+        <a href={`/entry/${dv ? english : trip}/`} lang={dv ? "en" : "dv"} dir={dv ? "ltr" : "rtl"}
+          className="absolute right-5 top-24 z-20 rounded-full border border-white/50 bg-black/60 px-4 py-2 text-white sm:right-10">
+          {dv ? "English" : "ދިވެހި"}
+        </a>
+      )}
+      <article lang={dv ? "dv" : undefined} dir={dv ? "rtl" : undefined}>
+        <StoryStage dhivehi={dv} photos={stage} steps={steps} title={entry.title} label={label} summary={entry.summary} total={photos.length} />
 
         {/* Every photo whole and uncropped, to look through afterwards. */}
         <section aria-labelledby="all-photos" className="mx-auto max-w-[1800px] px-5 pt-28 sm:px-8 md:pt-40">
           <div className="flex items-baseline justify-between border-t border-line pt-6">
             <h2 id="all-photos" className="label text-ink">
-              All photographs
+              {dv ? "ހުރިހާ ފޮޓޯތައް" : "All photographs"}
             </h2>
             <p className="label text-muted">{photos.length}</p>
           </div>
           <div className="mt-10 columns-1 gap-4 sm:columns-2 lg:columns-3">
             {photos.map((p, i) => (
               <figure key={p.src} className="mb-4 break-inside-avoid">
-                <ViewButton index={i} label={p.alt}>
+                <ViewButton dv={dv} index={i} label={p.alt}>
                   <Img photo={p} sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw" className="transition-opacity hover:opacity-85" />
                 </ViewButton>
                 <figcaption className="mt-2 flex gap-3 text-[13px] leading-snug text-muted">

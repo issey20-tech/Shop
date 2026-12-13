@@ -27,11 +27,12 @@ type Props = {
   label: string;
   summary: string;
   total: number;
+  dhivehi?: boolean;
 };
 
 // A scrolling story: the photo stays pinned to the screen while text scrolls
 // up over it, and each photo fades into the next as the reader moves on.
-export function StoryStage({ photos, steps, title, label, summary, total }: Props) {
+export function StoryStage({ photos, steps, title, label, summary, total, dhivehi }: Props) {
   const open = useContext(OpenContext);
   const [active, setActive] = useState(0);
   const [seen, setSeen] = useState<number[]>([0, 1]);
@@ -156,7 +157,7 @@ export function StoryStage({ photos, steps, title, label, summary, total }: Prop
                   <p className="mt-6 max-w-[36rem] text-[17px] leading-relaxed text-white/85 md:text-lg">{summary}</p>
                   <p className="label mt-10 flex items-center gap-3 text-white/70">
                     <span className="inline-block h-8 w-px animate-pulse bg-white/60" aria-hidden="true" />
-                    Scroll to begin · {total} photographs
+                    {dhivehi ? `ފަށަން ތިރިއަށް ސްކްރޯލްކުރޭ · ${total} ފޮޓޯ` : `Scroll to begin · ${total} photographs`}
                   </p>
                 </div>
               </div>
@@ -195,9 +196,9 @@ export function StoryStage({ photos, steps, title, label, summary, total }: Prop
                       type="button"
                       onClick={() => open(p.viewer!)}
                       className="label ml-auto shrink-0 whitespace-nowrap pl-2 text-white/70 hover:text-white"
-                      aria-label={`View the whole photo: ${p.alt}`}
+                      aria-label={dhivehi ? `މުޅި ފޮޓޯ ބަލާލާ ${p.alt}` : `View the whole photo: ${p.alt}`}
                     >
-                      Full photo ⤢
+                      {dhivehi ? "މުޅި ފޮޓޯ" : "Full photo"} ⤢
                     </button>
                   )}
                 </div>
