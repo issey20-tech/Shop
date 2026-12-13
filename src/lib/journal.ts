@@ -30,8 +30,16 @@ export function photoCount(entry: Entry): number {
   return entry.blocks.reduce((n, b) => n + ("photo" in b ? 1 : "photos" in b ? b.photos.length : 0), 0);
 }
 
-// Dates are written as "YYYY-MM-DD" and read in UTC so they never shift a day.
+// Dates are written as "YYYY-MM-DD", or "YYYY-MM" for just a month, and read in UTC so they never shift a day.
 export function formatDate(date: string, style: "long" | "short" = "long"): string {
+  const monthOnly = date.length === 7;
+  if (monthOnly) {
+    return new Intl.DateTimeFormat("en-AU", {
+      month: style === "long" ? "long" : "short",
+      year: "numeric",
+      timeZone: "UTC",
+    }).format(new Date(`${date}-01T00:00:00Z`));
+  }
   return new Intl.DateTimeFormat("en-AU", {
     day: "numeric",
     month: style === "long" ? "long" : "short",

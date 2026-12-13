@@ -3,7 +3,7 @@
 //
 // slug:     a unique short name with lowercase letters, numbers and dashes.
 //           It becomes the web address, e.g. /entry/first-frost/
-// date:     "YYYY-MM-DD"
+// date:     "YYYY-MM-DD", or "YYYY-MM" to show just the month and year
 // cover:    the photo shown on the home page and in link previews.
 // blocks:   the entry itself, top to bottom. Each block is one of:
 //             { text: "A paragraph." }
@@ -42,98 +42,71 @@ export type Entry = {
 
 export const entries: Entry[] = [
   {
-    slug: "first-frost",
-    title: "First frost",
-    date: "2026-11-29",
-    place: "The back paddock",
-    summary: "Up before the sun to catch the frost before it burned off.",
-    cover: { alt: "Frosted grass under a pale morning sky", scene: "snow" },
+    slug: "annapurna-base-camp",
+    title: "Annapurna Base Camp",
+    date: "2026-11",
+    place: "Annapurna Sanctuary, Nepal",
+    summary: "Trekking into the Annapurna Sanctuary, up to Mirror Lake and base camp, and sunrise on Annapurna.",
+    cover: { src: "/photos/abc-stone-walls.jpg", alt: "Ibrahim standing between two old stone walls below a huge snow-covered mountain" },
     blocks: [
-      { text: "The forecast said minus two, so I set an alarm for half past five and went out with a thermos and cold hands." },
-      { photo: { alt: "Frosted grass under a pale morning sky", caption: "Ten minutes before sunrise.", scene: "snow" } },
-      { text: "Everything was white for about forty minutes. Then the sun cleared the ridge and it was gone, as if it had never been there." },
+      {
+        photo: {
+          src: "/photos/abc-machapuchare.jpg",
+          alt: "Ibrahim in a red vest and blue beanie on the trail, with the snowy peak of Machapuchare behind him",
+          caption: "Machapuchare, the Fishtail, from the trail.",
+        },
+      },
+      { text: "The last part of the trek climbs into the Annapurna Sanctuary, a ring of snow-covered peaks with base camp at the bottom." },
+      {
+        photo: {
+          src: "/photos/abc-mirror-lake.jpg",
+          alt: "Ibrahim with his hands behind his head next to the Annapurna Sanctuary Mirror Lake sign, with a prayer wheel and snowy mountains behind",
+          caption: "Mirror Lake (Tolyong), 3,980 m.",
+        },
+      },
       {
         photos: [
-          { alt: "Frost on a fence wire", shape: "portrait", scene: "snow" },
-          { alt: "The sun coming up over the ridge", shape: "portrait", scene: "dawn" },
+          {
+            src: "/photos/abc-stone-walls.jpg",
+            alt: "Ibrahim standing between two old stone walls below a huge snow-covered mountain",
+            caption: "Old stone walls in the sanctuary.",
+          },
+          {
+            src: "/photos/abc-resting.jpg",
+            alt: "Ibrahim lying back in dry golden grass in the sun, eyes closed, next to his backpack",
+            caption: "A rest in the sun.",
+          },
         ],
       },
-    ],
-  },
-  {
-    slug: "night-walk",
-    title: "A night walk through town",
-    date: "2026-10-18",
-    place: "City centre",
-    summary: "Shop windows, wet streets and the last tram home.",
-    cover: { alt: "City buildings lit up at night", scene: "city" },
-    blocks: [
-      { text: "It had rained all afternoon and stopped just after dark, which is the best time to walk around with a camera. Every surface reflects something." },
-      { photo: { alt: "City buildings lit up at night", caption: "From the footbridge.", scene: "city" } },
-      { text: "I walked the long way to the station and caught the last tram with about a minute to spare." },
-    ],
-  },
-  {
-    slug: "coast-week",
-    title: "A week on the coast",
-    date: "2026-09-06",
-    place: "South coast",
-    summary: "Seven days, one beach, and far too many photos of the same headland.",
-    cover: { alt: "Calm sea under a wide sky", scene: "sea" },
-    blocks: [
-      { text: "We rented a small place two streets back from the water. I walked to the headland every morning and took more or less the same photo every day." },
-      { photo: { alt: "Calm sea under a wide sky", caption: "Day one: flat calm.", scene: "sea" } },
+      {
+        photo: {
+          src: "/photos/abc-group.jpg",
+          alt: "A group selfie of seven trekkers smiling and making peace signs on the trail, with a snowy mountain behind",
+          caption: "The group.",
+        },
+      },
+      { text: "Up early at base camp to watch the first sun reach the top of the mountains." },
       {
         photos: [
-          { alt: "The headland at dusk", shape: "square", scene: "dusk" },
-          { alt: "Waves on the rocks", shape: "square", scene: "sea" },
+          {
+            src: "/photos/abc-sunrise.jpg",
+            alt: "The top of a huge snowy mountain wall glowing gold at sunrise under a blue sky",
+            shape: "portrait",
+          },
+          {
+            src: "/photos/abc-sunrise-two.jpg",
+            alt: "Two trekkers in warm blue jackets standing in front of the mountains glowing gold at sunrise",
+            shape: "portrait",
+          },
         ],
       },
-      { text: "By day five the wind had changed and the sea was a completely different colour. Same headland, different place." },
-      { photo: { alt: "The sea at sunset from the headland", caption: "Day seven: the last evening.", scene: "dusk" } },
-    ],
-  },
-  {
-    slug: "after-the-rain",
-    title: "Forest after rain",
-    date: "2026-07-12",
-    place: "The ridge track",
-    summary: "Everything dripping and very green.",
-    cover: { alt: "Tall trees on a misty slope", scene: "forest" },
-    blocks: [
-      { text: "Three days of rain, then one clear morning. The track was mostly mud but the light through the trees made up for it." },
-      { photo: { alt: "Tall trees on a misty slope", scene: "forest", shape: "portrait" } },
-      { text: "Saw two lyrebirds and no other people." },
-    ],
-  },
-  {
-    slug: "desert-road",
-    title: "The long road north",
-    date: "2025-12-20",
-    place: "Somewhere past the last town",
-    summary: "Nine hours of driving, red dirt and a very big sky.",
-    cover: { alt: "Red dunes under a hot sky", scene: "desert" },
-    blocks: [
-      { text: "We stopped every hour or so to stretch our legs, and every stop looked like a different planet." },
-      { photo: { alt: "Red dunes under a hot sky", caption: "Around lunchtime, 41 degrees.", scene: "desert" } },
       {
-        photos: [
-          { alt: "The road disappearing into the distance", shape: "portrait", scene: "desert" },
-          { alt: "Sunset over the plain", shape: "portrait", scene: "dusk" },
-        ],
+        photo: {
+          src: "/photos/abc-cloud.jpg",
+          alt: "A selfie in a blue jacket and striped scarf among large grey rocks, with cloud coming in behind",
+          caption: "Cloud coming in over the rocks.",
+        },
       },
-    ],
-  },
-  {
-    slug: "early-start",
-    title: "An early start",
-    date: "2025-10-04",
-    place: "Lookout on the hill",
-    summary: "The first entry: a sunrise from the lookout behind the house.",
-    cover: { alt: "Sunrise over rolling hills", scene: "dawn" },
-    blocks: [
-      { text: "I've meant to keep a journal of photos for years. This is the start of it." },
-      { photo: { alt: "Sunrise over rolling hills", caption: "6:04 am.", scene: "dawn" } },
     ],
   },
 ];

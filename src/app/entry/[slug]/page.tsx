@@ -67,6 +67,7 @@ export default async function EntryPage({ params }: PageProps<"/entry/[slug]">) 
         ))}
       </div>
 
+      {(older || newer) && (
       <nav aria-label="More entries" className="mx-auto mt-20 grid max-w-[1050px] gap-6 border-t border-line pt-8 sm:grid-cols-2">
         <div>
           {older && (
@@ -85,6 +86,7 @@ export default async function EntryPage({ params }: PageProps<"/entry/[slug]">) 
           )}
         </div>
       </nav>
+      )}
     </article>
   );
 }

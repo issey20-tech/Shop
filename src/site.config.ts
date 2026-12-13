@@ -18,13 +18,12 @@ export const site: SiteConfig = {
   name: "Field Notes",
   author: "Ibrahim",
   // One line under the journal's name on the home page.
-  tagline: "Photographs and short notes from walks, trips and ordinary days.",
+  tagline: "Photos and short notes from my trips.",
   // Used by search engines and link previews.
-  description: "A photo journal: pictures and short notes from walks, trips and ordinary days.",
+  description: "Ibrahim's photo journal: photos and short notes from trips.",
 
   about: [
-    "This is where I keep the photos I don't want to lose in my camera roll, with a few lines about where they were taken and what the day was like.",
-    "Most of them are taken on a phone. A few are on an old film camera when I remember to bring it.",
+    "I'm Ibrahim. This is where I keep photos and a few notes from my trips, starting with the trek to Annapurna Base Camp in Nepal.",
   ],
 
   email: "",
@@ -32,5 +31,5 @@ export const site: SiteConfig = {
   instagram: "",
 
   // A thin bar at the top saying the entries are samples. Set to false when your own photos are in.
-  showSampleNotice: true,
+  showSampleNotice: false,
 };
