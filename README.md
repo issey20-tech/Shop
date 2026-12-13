@@ -1,36 +1,49 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Shopfront: a Next.js shop starter
 
-## Getting Started
+A small online shop built with Next.js and React. Customers browse products, add them to a cart and send the order to you by WhatsApp or email. They pay by PayID or bank transfer after you confirm. There are no monthly fees and no payment processor to set up.
 
-First, run the development server:
+Pages: home, shop, one page per category, one page per product, cart, checkout and help.
+
+## Make it yours
+
+You can do all of this in GitHub from a phone browser: open a file, tap the pencil icon, edit, then tap **Commit changes**. Each commit rebuilds the live site in about a minute.
+
+1. **Store details**: `src/site.config.ts` has your shop name, tagline, order email, WhatsApp number, pickup and delivery options, delivery fee, PayID and returns policy.
+2. **Products**: `src/data/products.ts` holds the categories and products. Copy an existing product block to add one. Prices are in dollars, like `49.95`.
+3. **Photos**: upload square photos to `public/products/`, then add `image: "/products/your-photo.jpg"` to the product. Products without a photo get a simple drawing in their `colour`.
+4. **Go live**: set `showSampleNotice: false` in `src/site.config.ts` to remove the "Demo store" bar.
+
+## How orders work
+
+- The cart is saved in the customer's browser, so there's no database.
+- At checkout the customer enters their details and picks pickup or delivery. The site writes out the order with an order number, such as `SF-261213-4821`, and opens WhatsApp or their email app with the order filled in.
+- You reply to confirm, and they pay by PayID or bank transfer using the order number as the reference.
+
+## Hosting
+
+The site builds as a static export (`output: "export"` in `next.config.ts`): plain HTML, CSS and JavaScript in the `out/` folder.
+
+- **Netlify (free)**: the free plan allows commercial sites. `netlify.toml` is already set up: it builds with `npm run build` and publishes `out`. Connect the GitHub repository in Netlify and deploy.
+- **Vercel**: the free Hobby plan is for non-commercial use only, so a shop needs the Pro plan.
+- Cloudflare Pages or GitHub Pages can also host the `out/` folder.
+
+## Run it on a computer
+
+Needs Node.js 20.9 or later.
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev     # http://localhost:3000
+npm run build   # static site in out/
+npm run lint
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Later: card payments
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+The static site has no server code. To take cards online (for example with Stripe Checkout), the site needs a small server route that creates the payment session:
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+1. Remove `output`, `trailingSlash` and `images` from `next.config.ts`.
+2. Add a route handler such as `src/app/api/checkout/route.ts` that creates the session with your secret key. Keep the key in a hosting environment variable, never in the code.
+3. Change `netlify.toml` to publish `.next` and remove `NETLIFY_NEXT_PLUGIN_SKIP`, or host on Vercel Pro.
 
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Built with Next.js 16, React 19, Tailwind CSS 4 and the Archivo font (via Fontsource).
