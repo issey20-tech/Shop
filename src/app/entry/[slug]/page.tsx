@@ -8,7 +8,6 @@ import { Lightbox, ViewButton, type ViewerPhoto } from "@/components/Lightbox";
 import { StoryStage, type StagePhoto, type Step } from "@/components/StoryStage";
 
 import { dhivehiTrip } from "@/data/dhivehi";
-import "@fontsource/noto-sans-thaana/400.css";
 
 const trip = dhivehiTrip.slug;
 const english = trip + "-en";

@@ -141,20 +141,71 @@ body {
   }
 }
 
+/* Original, unmodified MV typefaces. Keep Latin text and numbers in Archivo. */
+@font-face {
+  font-family: "MV Faseyha";
+  src: url("/fonts/faseyha-reg-hinted-v2.ttf") format("truetype");
+  font-display: swap;
+  unicode-range: U+0780-07BF, U+060C, U+061B, U+061F;
+  ascent-override: 86.5%;
+  descent-override: 45.8%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "MV A Waheed";
+  src: url("/fonts/mvawaheed.ttf") format("truetype");
+  font-display: swap;
+  unicode-range: U+0780-07BF, U+060C, U+061B, U+061F;
+  ascent-override: 79.7%;
+  descent-override: 49.1%;
+  line-gap-override: 0%;
+}
+
 :lang(dv) {
-  font-family: "Noto Sans Thaana", sans-serif;
+  font-family: "MV Faseyha", var(--font-sans);
+  font-weight: 400;
   letter-spacing: normal;
-  line-height: 1.9;
+  line-height: 1.85;
 }
-article:lang(dv) :is(.label, .display, .prose-serif) {
-  font-family: inherit;
-  letter-spacing: normal;
-  line-height: 1.8;
-}
-article:lang(dv) h1.display {
-  font-size: clamp(1.75rem, 5vw, 5rem);
-  max-width: 22ch;
+:lang(dv).display, :lang(dv)#all-photos {
+  font-family: "MV A Waheed", "MV Faseyha", sans-serif;
   line-height: 1.5;
+}
+h1:lang(dv).display {
+  font-size: clamp(1.875rem, 10vw, 5.25rem);
+  max-width: none;
+  text-wrap: balance;
+  text-shadow: 0 2px 6px #0009, 0 4px 24px #0006;
+}
+:lang(dv).label {
+  font-size: 1rem;
+}
+[data-step="0"]:lang(dv) .label {
+  color: #fffffff0;
+  text-shadow: 0 1px 4px #000;
+  text-wrap: balance;
+}
+@media (max-height: 720px) {
+  [data-step="0"]:lang(dv) {
+    background-image: linear-gradient(to top, #000c, #0008 70%, #0003);
+  }
+}
+:lang(dv)#all-photos {
+  font-size: 1.625rem;
+}
+:lang(dv).prose-serif {
+  font-size: clamp(1.375rem, 2vw, 1.75rem);
+}
+h1:lang(dv) + p {
+  font-size: clamp(1.25rem, 1.6vw, 1.5rem);
+  color: white;
+  text-shadow: 0 1px 6px #0009;
+}
+a:lang(dv), figcaption:lang(dv), :lang(dv).text-sm {
+  font-size: 1.125rem;
+}
+figcaption:lang(dv) {
+  color: #bcb9b1;
 }
 .bilingual-story [data-step="0"] {
   height: auto;

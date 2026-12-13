@@ -1,0 +1,17 @@
+MV A Waheed
+===========
+
+License: Author's terms
+Copyright: The Thaana outlines are copyright.
+Designer: Hassan Hameed (calligraphy by Abdulla Waheed)
+Manufacturer: Hassan Hameed. Reworked in November 2015
+License text: The Thaana glyphs may not be cannibalized for derivate work
+  without the consent of the Calligrapher, Mr Abdulla Waheed, or the designer,
+  Dr Hassan Hameed.
+License URL: www.hassanhameed.com
+
+Files:
+  mvawaheed.ttf  (Regular 400) <- mvawaheed.ttf  [https://www.hassanhameed.com/thaana-fonts/a_waheed/]
+
+Its designer allows distribution only without changes, so it is distributed exactly as published.
+If you hold rights to this font and want it changed or removed, open an issue.

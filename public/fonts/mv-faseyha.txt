@@ -1,0 +1,16 @@
+MV Faseyha
+==========
+
+License: Author's terms
+Copyright: © Hassan Hameed
+Designer: Hassan Hameed
+Manufacturer: Originally by Hassan Hameed
+License text: May be used for all legitimate purposes.
+License URL: www.hassanhameed.com
+
+Files:
+  faseyha-reg-hinted-v2.ttf  (Regular 400) <- faseyha-reg-hinted-v2.ttf  [https://www.hassanhameed.com/thaana-fonts/mv-faseyha/]
+  faseyha-bld-hinted-v2.ttf  (Bold 700) <- faseyha-bld-hinted-v2.ttf  [https://www.hassanhameed.com/thaana-fonts/mv-faseyha/]
+
+Its designer allows distribution only without changes, so it is distributed exactly as published.
+If you hold rights to this font and want it changed or removed, open an issue.
