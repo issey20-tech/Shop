@@ -1,0 +1,36 @@
+.chart { width: 100%; container-type: inline-size; }
+.chart svg { display: block; width: 100%; height: auto; }
+.labels text {
+  font: 400 36px "Fraunces Variable", Georgia, serif;
+  fill: #203e36;
+  stroke: #f6f3ea;
+  stroke-width: 7px;
+  paint-order: stroke;
+}
+.labels text:lang(dv) { font: 400 39px "MV A Waheed", sans-serif; }
+.labels .subtitle { font-size: 28px; fill: #467061; }
+.labels .subtitle:lang(dv) { font: 400 34px "MV Faseyha", sans-serif; }
+.labels .height {
+  font: 500 23px "Archivo Variable", sans-serif;
+  fill: #91432a;
+  letter-spacing: .07em;
+}
+.trail { stroke-dasharray: 1; stroke-dashoffset: 1; }
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .chart { view-timeline: --ascent block; }
+    .trail {
+      animation: climb linear both;
+      animation-timeline: --ascent;
+      animation-range: cover 20% cover 70%;
+    }
+  }
+}
+@keyframes climb { from {stroke-dashoffset: 1} to {stroke-dashoffset: 0} }
+@container (max-width: 600px) {
+  .labels text { font-size: 48px; }
+  .labels text:lang(dv) { font-size: 46px; }
+  .labels .subtitle { font-size: 38px; }
+  .labels .subtitle:lang(dv) { font-size: 39px; }
+  .labels .height { font-size: 34px; }
+}

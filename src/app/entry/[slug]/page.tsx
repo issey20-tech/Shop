@@ -1,127 +1,54 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { notFound } from "next/navigation";
-import { allEntries, entryPhotos, formatDate, getEntry, neighbours, photoInfo } from "@/lib/journal";
-import { Cover } from "@/components/Cover";
-import { Img } from "@/components/Img";
-import { Lightbox, ViewButton, type ViewerPhoto } from "@/components/Lightbox";
-import { StoryStage, type StagePhoto, type Step } from "@/components/StoryStage";
-
-import { IslandEssay } from "@/components/IslandEssay";
+import { allEntries, entryPhotos, getEntry, photoInfo } from "@/lib/journal";
+import { PhotoEssay } from "@/components/PhotoEssay";
 import { dhivehiTrip } from "@/data/dhivehi";
+import { annapurnaDhivehi } from "@/data/annapurna-dv";
 
-const trip = dhivehiTrip.slug;
-const english = trip + "-en";
-function story(slug: string) {
-  return slug === trip ? dhivehiTrip : getEntry(slug === english ? trip : slug);
+// The original addresses remain the default language of each story.
+const mountain = "annapurna-base-camp";
+const island = dhivehiTrip.slug;
+const alternate = { [mountain]: mountain + "-dv", [island]: island + "-en" };
+const url = (slug: string) => `/entry/${slug}/`;
+
+function edition(slug: string) {
+  const base = Object.keys(alternate).find(key => alternate[key] === slug) ?? slug;
+  const original = getEntry(base);
+  if (!original) notFound();
+  const dv = slug === island || slug === alternate[mountain];
+  const entry = dv ? (base === island ? dhivehiTrip : annapurnaDhivehi(original)) : original;
+  const other = slug === base ? alternate[base] : base;
+  return { entry, dv, other: other ? url(other) : undefined };
 }
 
-// Every entry page is built ahead of time; unknown entries show the 404 page.
 export const dynamicParams = false;
 
 export function generateStaticParams() {
-  return [...allEntries().map((e) => ({ slug: e.slug })), { slug: english }];
+  return allEntries().flatMap(({slug}) =>
+    alternate[slug] ? [{slug}, {slug: alternate[slug]}] : [{slug}]
+  );
 }
 
 export async function generateMetadata({ params }: PageProps<"/entry/[slug]">): Promise<Metadata> {
   const { slug } = await params;
-  const e = story(slug);
-  if (!e) return {};
-  const file = e.cover.src.replace(/^\/photos\//, "").replace(/\.[a-z0-9]+$/i, "");
+  const { entry, dv, other } = edition(slug);
+  const cover = entry.slug === island ? "/photos/zoo-macaws.jpg" : entry.cover.src;
+  const file = cover.replace(/^\/photos\//, "").replace(/\.[a-z0-9]+$/i, "");
   return {
-    title: e.title,
-    description: e.summary,
-    openGraph: { title: e.title, description: e.summary, images: [`/_photos/${file}-1600.jpg`] },
+    metadataBase: new URL("https://photo-journal-omega.vercel.app"),
+    title: entry.title,
+    description: entry.summary,
+    alternates: {
+      canonical: url(slug),
+      languages: other ? { en: dv ? other : url(slug), dv: dv ? url(slug) : other } : undefined,
+    },
+    openGraph: { title: entry.title, description: entry.summary, images: [`/_photos/${file}-1600.jpg`] },
   };
 }
 
 export default async function EntryPage({ params }: PageProps<"/entry/[slug]">) {
   const { slug } = await params;
-  const entry = story(slug);
-  if (!entry) notFound();
-  const { newer, older } = neighbours(entry.slug);
-  const next = older ?? newer;
-
-  const photos = entryPhotos(entry);
-  const viewer: ViewerPhoto[] = photos.map((p) => ({ ...photoInfo(p.src), src: p.src, alt: p.alt, caption: p.caption }));
-
-  if (entry.slug === trip) {
-    return <IslandEssay entry={entry} viewer={viewer} dv={slug === trip} />;
-  }
-
-  // The pinned photos: the cover first, then each photo of the story once.
-  const stage: StagePhoto[] = [];
-  const stageIndex = (p: (typeof photos)[number]): number => {
-    const found = stage.findIndex((s) => s.src === p.src);
-    if (found >= 0) return found;
-    const v = photos.findIndex((x) => x.src === p.src);
-    stage.push({ ...photoInfo(p.src), src: p.src, alt: p.alt, focus: p.focus, viewer: v >= 0 ? v : undefined });
-    return stage.length - 1;
-  };
-
-  // Text scrolls over the photo that follows it; each photo then gets a
-  // moment of its own with its caption.
-  const steps: Step[] = [{ kind: "title", photo: stageIndex(entry.cover) }];
-  let pending: string[] = [];
-  for (const block of entry.blocks) {
-    if ("text" in block) {
-      pending.push(block.text);
-      continue;
-    }
-    const group = "photo" in block ? [block.photo] : block.photos;
-    group.forEach((p, i) => {
-      const k = stageIndex(p);
-      if (i === 0) for (const text of pending) steps.push({ kind: "text", text, photo: k });
-      if (i === 0) pending = [];
-      steps.push({ kind: "photo", caption: p.caption, photo: k });
-    });
-  }
-  const lastPhoto = steps[steps.length - 1].photo;
-  for (const text of pending) steps.push({ kind: "text", text, photo: lastPhoto });
-
-  const label = [formatDate(entry.date), entry.place].filter(Boolean).join(" · ");
-
-  return (
-    <Lightbox photos={viewer}>
-      <article>
-        <StoryStage photos={stage} steps={steps} title={entry.title} label={label} summary={entry.summary} total={photos.length} />
-
-        {/* Every photo whole and uncropped, to look through afterwards. */}
-        <section aria-labelledby="all-photos" className="mx-auto max-w-[1800px] px-5 pt-28 sm:px-8 md:pt-40">
-          <div className="flex items-baseline justify-between border-t border-line pt-6">
-            <h2 id="all-photos" className="label text-ink">
-              All photographs
-            </h2>
-            <p className="label text-muted">{photos.length}</p>
-          </div>
-          <div className="mt-10 columns-1 gap-4 sm:columns-2 lg:columns-3">
-            {photos.map((p, i) => (
-              <figure key={p.src} className="mb-4 break-inside-avoid">
-                <ViewButton index={i} label={p.alt}>
-                  <Img photo={p} sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw" className="transition-opacity hover:opacity-85" />
-                </ViewButton>
-                <figcaption className="mt-2 flex gap-3 text-[13px] leading-snug text-muted">
-                  <span className="tabular-nums text-ink/50">{String(i + 1).padStart(2, "0")}</span>
-                  {p.caption && <span>{p.caption}</span>}
-                </figcaption>
-              </figure>
-            ))}
-          </div>
-        </section>
-      </article>
-
-      <nav aria-label="More stories" className="mt-32 md:mt-44">
-        {next ? (
-          <Cover entry={next} as="h2" link kicker={next === older ? "Previous story" : "Next story"} />
-        ) : (
-          <div className="mx-auto max-w-[1800px] border-t border-line px-5 pt-16 text-center sm:px-8">
-            <p className="label text-muted">The end</p>
-            <Link href="/" className="display mt-4 inline-block text-4xl hover:text-accent">
-              Back to the journal
-            </Link>
-          </div>
-        )}
-      </nav>
-    </Lightbox>
-  );
+  const { entry, dv, other } = edition(slug);
+  const viewer = entryPhotos(entry).map(p => ({ ...photoInfo(p.src), ...p }));
+  return <PhotoEssay entry={entry} viewer={viewer} dv={dv} other={other} />;
 }

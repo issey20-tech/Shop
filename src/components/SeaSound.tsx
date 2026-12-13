@@ -3,9 +3,9 @@
 import { useEffect, useRef, useState } from "react";
 import styles from "./SeaSound.module.css";
 
-// A low, continuous swell and two independently breaking waves. All sound is
-// generated in the browser, and the audio device only opens on a button press.
-function createSea(context: AudioContext) {
+// The audio device only opens on a button press. Both soundscapes are
+// synthesized locally from different sections of one white noise buffer.
+function createAmbience(context: AudioContext, mountain: boolean) {
   const output = context.createGain();
   output.gain.value = 0;
   output.connect(context.destination);
@@ -23,10 +23,20 @@ function createSea(context: AudioContext) {
     oscillator.start();
   }
 
-  function wash(pan: number, offset: number, period: number) {
+  function layer(pan: number, offset: number) {
     const source = context.createBufferSource();
     source.buffer = noise;
     source.loop = true;
+    const level = context.createGain();
+    const stereo = context.createStereoPanner();
+    stereo.pan.value = pan;
+    level.connect(stereo).connect(output);
+    source.start(0, offset);
+    return { source, level, stereo };
+  }
+
+  function wash(pan: number, offset: number, period: number) {
+    const { source, level } = layer(pan, offset);
     const high = context.createBiquadFilter();
     high.type = "highpass";
     high.frequency.value = pan ? 260 : 48;
@@ -34,22 +44,40 @@ function createSea(context: AudioContext) {
     low.type = "lowpass";
     low.frequency.value = pan ? 1550 : 315;
     low.Q.value = -3;
-    const level = context.createGain();
     level.gain.value = pan ? 0.09 : 0.31;
-    const stereo = context.createStereoPanner();
-    stereo.pan.value = pan;
-    source.connect(high).connect(low).connect(level).connect(stereo).connect(output);
+    source.connect(high).connect(low).connect(level);
     // Brighter foam arrives with each crest. Slow variations keep the swells
     // from falling into a fixed rhythm.
     modulate(level.gain, 1 / period, pan ? 0.063 : 0.1);
     modulate(level.gain, 1 / (period * 2.71), pan ? 0.019 : 0.05);
     modulate(low.frequency, 1 / period, pan ? 980 : 115);
-    source.start(0, offset);
   }
 
-  wash(0, 0, 9.1);
-  wash(-0.58, 1.7, 7.8);
-  wash(0.58, 3.6, 10.3);
+  function wind(pan: number, offset: number, frequency: number, gain: number, rate: number) {
+    const { source, level, stereo } = layer(pan, offset);
+    const band = context.createBiquadFilter();
+    band.type = "bandpass";
+    band.frequency.value = frequency;
+    band.Q.value = pan ? 2.2 : 0.85;
+    level.gain.value = gain;
+    source.connect(band).connect(level);
+    // Slowly shifting bands give each gust a soft pitch and lateral drift.
+    modulate(band.frequency, rate, frequency * 0.21);
+    modulate(band.frequency, rate * 3.34, frequency * 0.045);
+    modulate(level.gain, rate * 1.4, gain * 0.38);
+    modulate(level.gain, rate * 4.73, gain * 0.12);
+    modulate(stereo.pan, rate * 0.81, 0.26);
+  }
+
+  if (mountain) {
+    wind(0, 0, 230, 0.22, 0.068);
+    wind(-0.48, 2.3, 620, 0.09, 0.097);
+    wind(0.46, 4.1, 1330, 0.046, 0.043);
+  } else {
+    wash(0, 0, 9.1);
+    wash(-0.58, 1.7, 7.8);
+    wash(0.58, 3.6, 10.3);
+  }
   output.gain.setTargetAtTime(0.52, context.currentTime, 0.48);
   return () => {
     output.gain.setTargetAtTime(0, context.currentTime, 0.055);
@@ -57,7 +85,7 @@ function createSea(context: AudioContext) {
   };
 }
 
-export function SeaSound({ dv }: { dv: boolean }) {
+export function SeaSound({ dv, mountain = false }: { dv: boolean; mountain?: boolean }) {
   const stop = useRef<(() => void) | null>(null);
   const [playing, setPlaying] = useState(false);
   const [unavailable, setUnavailable] = useState(false);
@@ -86,7 +114,7 @@ export function SeaSound({ dv }: { dv: boolean }) {
     let context: AudioContext | undefined;
     try {
       context = new AudioContext();
-      stop.current = createSea(context);
+      stop.current = createAmbience(context, mountain);
       setPlaying(true);
       await context.resume();
     } catch {
@@ -98,7 +126,9 @@ export function SeaSound({ dv }: { dv: boolean }) {
     }
   }
 
-  const label = dv ? "ކަނޑުގެ އަޑު" : "Ocean sound";
+  const label = mountain
+    ? (dv ? "ވައިގެ އަޑު" : "Mountain wind")
+    : (dv ? "ކަނޑުގެ އަޑު" : "Ocean sound");
   const status = dv ? (playing ? "އަޑު އޮން" : "އަޑު އޮފް") : (playing ? "Sound on" : "Sound off");
   const text = unavailable ? (dv ? "އަޑު ނުލެވޭ" : "Sound unavailable") : status;
   return (

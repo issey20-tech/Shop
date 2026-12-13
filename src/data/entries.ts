@@ -13,12 +13,10 @@
 // A photo looks like:
 //   { src: "/photos/my-photo.jpg", alt: "What's in the picture", caption: "Optional caption" }
 // Put the photo file in the photos/ folder first.
-// The story shows each photo full screen while the text scrolls over it. On phones,
-// landscape photos are cropped to fill the screen (they're also shown whole at the end).
+// Tap any photograph in the essay or contact sheet to see the whole frame.
 // alt:      a short description for people using screen readers. Always fill it in.
 // focus:    optional: which part to keep when the screen crops the photo,
 //           e.g. "60% 50%" (across, down). Default "50% 50%", the middle.
-// Text blocks scroll over the photo that comes after them.
 
 export type Photo = {
   src: string;
@@ -90,10 +88,12 @@ export const entries: Entry[] = [
           {
             src: "/photos/abc-sunrise.jpg",
             alt: "The top of a huge snowy mountain wall glowing gold at sunrise under a blue sky",
+            caption: "First light on Annapurna.",
           },
           {
             src: "/photos/abc-sunrise-two.jpg",
             alt: "Two trekkers in warm blue jackets standing in front of the mountains glowing gold at sunrise",
+            caption: "Sunrise at base camp.",
           },
         ],
       },

@@ -131,14 +131,14 @@ html:has(.essay) {scroll-padding-top:72px}
 .city-spread {grid-template-columns:4fr 6fr}
 .city-spread p {margin-top:36px;max-width:27ch;text-align:start}
 .garden-pair {grid-template-columns:3fr 5fr;max-width:1220px;margin:auto}
-.island-print {margin:0;min-width:0}
-.island-print button,.contact-image {display:block;overflow:hidden;background:#c6c6b6}
-.island-print img {width:100%;height:auto}
-.island-print img,.contact-image img {transition:transform .86s cubic-bezier(.2,.6,.2,1)}
+.essay-print {margin:0;min-width:0}
+.essay-print button,.contact-image {display:block;overflow:hidden;background:#c6c6b6}
+.essay-print img {width:100%;height:auto}
+.essay-print img,.contact-image img {transition:transform .86s cubic-bezier(.2,.6,.2,1)}
 @media (hover:hover) {
-  .island-print button:hover img,.proofs button:hover img {transform:scale(1.035)}
+  .essay-print button:hover img,.proofs button:hover img {transform:scale(1.035)}
 }
-.island-print figcaption {
+.essay-print figcaption {
   display:flex;
   align-items:baseline;
   gap:13px;
@@ -147,15 +147,15 @@ html:has(.essay) {scroll-padding-top:72px}
   color:#51554c;
   font-size:14px;
 }
-.island-print figcaption:lang(dv) {font-size:18px;line-height:1.7}
-.island-print figcaption span,.print-number {
+.essay-print figcaption:lang(dv) {font-size:18px;line-height:1.7}
+.essay-print figcaption span,.print-number {
   display:inline-block;
   font:500 11px/1.5 "Archivo Variable",sans-serif;
   letter-spacing:.1em;
   color:var(--clay);
   font-variant-numeric:tabular-nums;
 }
-.island-print figcaption .with-caption {border-inline-end:1px solid #a3432d66;padding-inline-end:12px}
+.essay-print figcaption .with-caption {border-inline-end:1px solid #a3432d66;padding-inline-end:12px}
 .cinema {width:100vw;position:relative;margin:var(--space) calc((100% - 100vw) / 2) 0}
 .cinema img {max-height:96svh;object-fit:cover;object-position:50% 35%}
 .cinema figcaption {margin-inline:var(--edge)}
@@ -177,7 +177,7 @@ html:has(.essay) {scroll-padding-top:72px}
 .contact-paper a:hover {color:#ffc894}
 @supports (animation-timeline:view()) {
   @media (prefers-reduced-motion:no-preference) {
-    .essay :is(.island-print,.chapter-text,.last-note) {
+    .essay :is(.essay-print,.chapter-text,.last-note) {
       animation: ink-in linear both;
       animation-timeline: view();
       animation-range: entry 0% entry 23%;
@@ -223,14 +223,14 @@ html:has(.essay) {scroll-padding-top:72px}
   .essay .chapter h2:lang(dv) {font-size:clamp(32px,9vw,49px)}
   .essay :is(.twin,.opening-spread,.city-spread,.garden-pair) {width:100%;gap:18px;grid-template-columns:minmax(0,1fr)}
   .essay .twin.portraits {width:100%;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-  .island-print figcaption {gap:8px;font-size:13px;margin-top:10px}
-  .island-print figcaption:lang(dv) {font-size:17px}
-  .island-print figcaption span {padding-inline-end:7px;font-size:10px}
+  .essay-print figcaption {gap:8px;font-size:13px;margin-top:10px}
+  .essay-print figcaption:lang(dv) {font-size:17px}
+  .essay-print figcaption span {padding-inline-end:7px;font-size:10px}
   .portraits figcaption {display:block}
   .portraits figcaption span {margin-inline-end:7px}
   .city-spread>div {width:82%;margin:auto}
   .city-spread p {text-align:center;margin:40px auto}
-  .garden-pair .island-print:first-child {width:74%;margin:0 auto 27px}
+  .garden-pair .essay-print:first-child {width:74%;margin:0 auto 27px}
   .cinema {margin-top:52px}
   .cinema img {height:67svh;object-position:55% 35%}
   .essay .garden .twin {gap:36px}
@@ -261,4 +261,66 @@ html:has(.essay) {scroll-padding-top:72px}
 }
 @media(prefers-reduced-motion:no-preference) {
   html:has(.essay) {scroll-behavior:smooth}
+}
+
+/* In the mountains the portraits face each other across a narrow gutter. */
+.mountain .essay-cover picture img {
+  z-index:-2;
+  object-fit:cover;
+  object-position:50% 31%;
+  animation:forest 18s ease-out both;
+}
+.mountain .essay-cover::before {
+  background:linear-gradient(180deg,#06192bc9,transparent 23%,transparent 61%,#0612229c),
+    radial-gradient(ellipse 57% 58% at 6% 64%,#08172dd6,transparent 92%),
+    linear-gradient(55deg,#0a182c99,transparent 46%);
+}
+.mountain .edition-line {text-shadow:0 1px 5px #041524}
+.mountain .essay-cover {background:#223852}
+.mountain .essay-tools.reading {background:#132838f5}
+.mountain .contact-paper {background:#112736}
+.mountain h1:lang(en) {font-size:min(9.55vw,16svh,200px)}
+.mountain h1 span {color:#ffddb2;font:italic 315 .56em var(--book);letter-spacing:-.03em}
+.mountain .trail-pair,.mountain .sunrise-pair,.mountain .closing-spread {
+  display:grid;
+  grid-template-columns:4fr 6fr;
+  align-items:center;
+  gap:clamp(22px,5.3vw,98px);
+}
+.mountain .sunrise-pair {
+  grid-template-columns:3fr 4fr;
+  align-items:start;
+  gap:clamp(14px,2.1vw,40px);
+  max-width: min(1120px,114svh);
+  margin:auto;
+}
+.mountain .closing-spread {grid-template-columns:5fr 4fr;margin-block:var(--space) 1vw}
+.mountain .last-note {margin:0 auto;max-width:510px}
+.mountain .last-note p {font-size:clamp(28px,2.75vw,52px)}
+.mountain .last-note p:lang(dv) {font-size:clamp(22px,2.3vw,36px)}
+.mountain .last-note svg {margin-bottom:32px}
+.standard > div + div {margin-top:var(--space)}
+@media (min-aspect-ratio: 19/10) {
+  .mountain .essay-cover picture img {object-position:50% 50%}
+}
+@media (max-aspect-ratio: 1/1) {
+  .mountain .essay-cover picture img {object-position:50% 47%}
+  .mountain .essay-cover::before {
+    background:linear-gradient(180deg,#06192bba,transparent 18%, transparent 47%,#06122265 62%,#061222cc 91%);
+  }
+  .mountain .essay-cover-text {bottom:clamp(124px,17svh,210px)}
+  .mountain h1:lang(en) {font-size:min(15vw,12svh)}
+  .mountain h1:lang(dv) {font-size:min(12.75vw,9.25svh)}
+}
+@media(max-width:700px) {
+  .mountain .trail-pair,.mountain .closing-spread {grid-template-columns:minmax(0,1fr);gap:42px}
+  .mountain .trail-pair .essay-print:first-child {width:84%;margin:auto}
+  .mountain .sunrise-pair {gap:10px}
+  .mountain .sunrise-pair figcaption {display:block}
+  .mountain .sunrise-pair figcaption span {margin-inline-end:7px}
+  .mountain .last-note {margin-top:30px}
+  .mountain .last-note svg {margin-bottom:22px}
+}
+@media(max-height:600px) and (orientation:portrait) {
+  .mountain .essay-cover-text {bottom:104px}
 }

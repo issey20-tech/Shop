@@ -13,12 +13,6 @@ export function getEntry(slug: string): Entry | undefined {
   return sorted.find((e) => e.slug === slug);
 }
 
-// The entries either side of this one: `newer` and `older`.
-export function neighbours(slug: string): { newer?: Entry; older?: Entry } {
-  const i = sorted.findIndex((e) => e.slug === slug);
-  return { newer: i > 0 ? sorted[i - 1] : undefined, older: i >= 0 ? sorted[i + 1] : undefined };
-}
-
 export function entriesByYear(): { year: string; entries: Entry[] }[] {
   const years = new Map<string, Entry[]>();
   for (const e of sorted) {
