@@ -156,7 +156,7 @@ article:lang(dv) h1.display {
   max-width: 22ch;
   line-height: 1.5;
 }
-article:lang(dv) [data-step="0"] {
+.bilingual-story [data-step="0"] {
   height: auto;
   min-height: 100svh;
   padding-top: 10rem;

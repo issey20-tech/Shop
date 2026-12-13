@@ -86,7 +86,7 @@ export default async function EntryPage({ params }: PageProps<"/entry/[slug]">) 
           {dv ? "English" : "ދިވެހި"}
         </a>
       )}
-      <article lang={dv ? "dv" : undefined} dir={dv ? "rtl" : undefined}>
+      <article className={entry.slug === trip ? "bilingual-story" : undefined} lang={dv ? "dv" : undefined} dir={dv ? "rtl" : undefined}>
         <StoryStage dhivehi={dv} photos={stage} steps={steps} title={entry.title} label={label} summary={entry.summary} total={photos.length} />
 
         {/* Every photo whole and uncropped, to look through afterwards. */}
