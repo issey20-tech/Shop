@@ -1,58 +1,36 @@
-// Store settings. Change these to your own details.
-// Everything here shows on the public site, so only put in what customers should see.
+// Journal settings. Change these to your own details.
+// Everything here shows on the public site, so only put in what you're happy for anyone to see.
 
 export type SiteConfig = {
   name: string;
+  author: string;
   tagline: string;
   description: string;
-  orderPrefix: string;
+  // Paragraphs for the About page.
+  about: string[];
+  // Optional ways to reach you. Leave any of them empty ("") to hide it.
   email: string;
-  whatsapp: string;
-  pickup: { enabled: boolean; note: string };
-  delivery: { enabled: boolean; fee: number; freeOver: number | null; note: string };
-  payment: { instructions: string; payId: string; bankDetails: string };
-  returnsPolicy: string;
+  instagram: string;
   showSampleNotice: boolean;
 };
 
 export const site: SiteConfig = {
-  name: "Shopfront",
-  // One line under the store name on the home page.
-  tagline: "Fragrance, skincare and home goods. Pick up locally or get it delivered.",
+  name: "Field Notes",
+  author: "Your Name",
+  // One line under the journal's name on the home page.
+  tagline: "Photographs and short notes from walks, trips and ordinary days.",
   // Used by search engines and link previews.
-  description:
-    "Fragrance, skincare, candles and gift sets. Order online, pick up locally or get it delivered.",
+  description: "A photo journal: pictures and short notes from walks, trips and ordinary days.",
 
-  // Order numbers look like SF-261213-4821.
-  orderPrefix: "SF",
+  about: [
+    "This is where I keep the photos I don't want to lose in my camera roll, with a few lines about where they were taken and what the day was like.",
+    "Most of them are taken on a phone. A few are on an old film camera when I remember to bring it.",
+  ],
 
-  // Where orders are sent. Leave whatsapp empty ("") to offer email only.
-  // WhatsApp number in international format, digits only: 0412 345 678 -> "61412345678".
-  email: "orders@example.com",
-  whatsapp: "",
+  email: "",
+  // Your Instagram username without the @, e.g. "yourname".
+  instagram: "",
 
-  pickup: {
-    enabled: true,
-    note: "Free. We'll message you a pickup time and address.",
-  },
-  delivery: {
-    enabled: true,
-    fee: 10, // dollars
-    freeOver: 100, // free delivery when the order is this much or more; null to turn off
-    note: "Australia-wide, usually 3–7 business days.",
-  },
-
-  payment: {
-    // Shown after a customer sends their order.
-    instructions:
-      "Pay by PayID or bank transfer once we confirm your order. Use your order number as the reference.",
-    payId: "", // e.g. the mobile number or email you registered for PayID
-    bankDetails: "", // e.g. "BSB 000-000, Account 12345678, Name: Your Business"
-  },
-
-  returnsPolicy:
-    "If something arrives damaged or isn't what you ordered, message us within 7 days with your order number and a photo and we'll make it right.",
-
-  // A thin bar at the top saying the products are samples. Set to false when you go live.
+  // A thin bar at the top saying the entries are samples. Set to false when your own photos are in.
   showSampleNotice: true,
 };

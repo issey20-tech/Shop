@@ -1,44 +1,30 @@
 import Link from "next/link";
 import { site } from "@/site.config";
-import { categories } from "@/lib/catalog";
 
 const YEAR = new Date().getFullYear();
 
 export function Footer() {
   return (
-    <footer className="mt-20 bg-ink text-on-ink">
-      <div className="wrap grid gap-10 py-12 sm:grid-cols-3">
-        <div>
-          <p className="display text-2xl">{site.name}</p>
-          <p className="mt-3 max-w-xs opacity-75">{site.tagline}</p>
-        </div>
-        <nav aria-label="Shop categories">
-          <p className="font-bold">Shop</p>
-          <ul className="mt-3 space-y-2">
-            {categories.map((c) => (
-              <li key={c.slug}>
-                <Link href={`/shop/${c.slug}/`} className="opacity-75 hover:opacity-100">
-                  {c.name}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </nav>
-        <div>
-          <p className="font-bold">Contact</p>
-          <ul className="mt-3 space-y-2 opacity-75">
-            {site.email && <li className="break-words">{site.email}</li>}
-            {site.whatsapp && <li>WhatsApp +{site.whatsapp.replace(/\D/g, "")}</li>}
+    <footer className="mt-24 border-t border-line">
+      <div className="wrap flex flex-col gap-3 py-8 text-sm text-muted sm:flex-row sm:items-center sm:justify-between">
+        <p>
+          © {YEAR} {site.author}. Photos may not be reused without permission.
+        </p>
+        <ul className="flex flex-wrap gap-x-5 gap-y-2">
+          {site.instagram && (
             <li>
-              <Link href="/help/" className="hover:opacity-100">
-                Ordering, delivery and returns
-              </Link>
+              <a href={`https://instagram.com/${site.instagram}`} className="hover:text-ink">Instagram</a>
             </li>
-          </ul>
-        </div>
-      </div>
-      <div className="wrap border-t border-white/15 py-5 text-sm opacity-60 dark:border-black/15">
-        © {YEAR} {site.name}
+          )}
+          {site.email && (
+            <li>
+              <a href={`mailto:${site.email}`} className="hover:text-ink">Email</a>
+            </li>
+          )}
+          <li>
+            <Link href="/archive/" className="hover:text-ink">All entries</Link>
+          </li>
+        </ul>
       </div>
     </footer>
   );

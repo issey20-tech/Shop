@@ -1,25 +1,23 @@
 @import "tailwindcss";
 
-/* Colours: white and black with one red accent. Dark mode follows the phone's setting. */
+/* Colours: warm paper and dark ink with one rust accent. Dark mode follows the phone's setting. */
 :root {
-  --bg: #ffffff;
-  --ink: #111111;
-  --muted: #5b5b5b;
-  --line: #e2e2e2;
-  --soft: #f3f3f3;
-  --accent: #e4002b;
-  --on-ink: #ffffff;
+  --bg: #faf7f2;
+  --ink: #221e1a;
+  --muted: #6b635b;
+  --line: #e4ddd2;
+  --soft: #efe9e0;
+  --accent: #b5532f;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --bg: #0e0e0e;
-    --ink: #f2f2f2;
-    --muted: #a5a5a5;
-    --line: #2b2b2b;
-    --soft: #1a1a1a;
-    --accent: #ff4560;
-    --on-ink: #0e0e0e;
+    --bg: #151311;
+    --ink: #eee8df;
+    --muted: #a69c90;
+    --line: #2e2a26;
+    --soft: #201d1a;
+    --accent: #e08a62;
   }
 }
 
@@ -30,8 +28,8 @@
   --color-line: var(--line);
   --color-soft: var(--soft);
   --color-accent: var(--accent);
-  --color-on-ink: var(--on-ink);
   --font-sans: "Archivo Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-serif: "Fraunces Variable", ui-serif, Georgia, "Times New Roman", serif;
 }
 
 html {
@@ -54,12 +52,13 @@ body {
 }
 
 @layer components {
-  /* Wide, heavy headings */
-  .display {
-    font-stretch: 112%;
-    font-weight: 800;
-    line-height: 1.05;
-    letter-spacing: -0.01em;
+  /* Headings and titles */
+  .serif {
+    font-family: var(--font-serif);
+    font-weight: 400;
+    font-variation-settings: "opsz" 96, "SOFT" 50;
+    line-height: 1.08;
+    letter-spacing: -0.015em;
   }
 
   .wrap {
@@ -74,76 +73,17 @@ body {
     }
   }
 
-  .btn {
+  .navlink {
     display: inline-flex;
     align-items: center;
-    justify-content: center;
-    gap: 0.5rem;
-    min-height: 48px;
-    padding: 0 1.4rem;
-    border-radius: 999px;
-    font-weight: 700;
-    font-size: 1rem;
-    line-height: 1.2;
-    text-align: center;
-    transition:
-      background-color 0.15s,
-      color 0.15s,
-      border-color 0.15s;
+    min-height: 44px;
+    padding-inline: 0.6rem;
+    font-weight: 600;
   }
-  .btn-primary {
-    background: var(--ink);
-    color: var(--on-ink);
-  }
-  .btn-ghost {
-    border: 1.5px solid var(--ink);
-    color: var(--ink);
-  }
-  /* Hover colours only on devices with a mouse, so they don't stick after a tap on phones. */
   @media (hover: hover) {
-    .btn-primary:hover {
-      background: var(--accent);
-      color: #fff;
-    }
-    .btn-ghost:hover {
-      border-color: var(--accent);
+    .navlink:hover {
       color: var(--accent);
     }
-  }
-  .btn:disabled {
-    opacity: 0.45;
-    cursor: not-allowed;
-  }
-
-  .field {
-    width: 100%;
-    min-height: 48px;
-    padding: 0.7rem 0.9rem;
-    border: 1.5px solid var(--line);
-    border-radius: 12px;
-    background: var(--bg);
-    color: var(--ink);
-    font-size: 16px;
-  }
-  .field:focus {
-    border-color: var(--ink);
-    outline: none;
-  }
-
-  .chip {
-    display: inline-flex;
-    align-items: center;
-    min-height: 40px;
-    padding: 0 1rem;
-    border: 1.5px solid var(--line);
-    border-radius: 999px;
-    font-weight: 600;
-    white-space: nowrap;
-  }
-  .chip[aria-current="page"] {
-    background: var(--ink);
-    border-color: var(--ink);
-    color: var(--on-ink);
   }
 }
 

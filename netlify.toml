@@ -1,4 +1,4 @@
-# Netlify settings: builds the static shop and publishes the `out` folder.
+# Netlify settings: builds the static journal and publishes the `out` folder.
 [build]
   command = "npm run build"
   publish = "out"
