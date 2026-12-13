@@ -106,4 +106,63 @@ export const entries: Entry[] = [
       },
     ],
   },
+  {
+    slug: "dehiwala-zoo",
+    title: "A Day at Dehiwala Zoo",
+    date: "2025-12",
+    place: "Dehiwala, Sri Lanka",
+    summary: "Shafy's day at Dehiwala Zoo, Sri Lanka's national zoo just south of Colombo: sugar cane for an elephant, macaws that eat from your hand, and a kangaroo a long way from home.",
+    cover: { src: "/photos/zoo-elephant.jpg", focus: "55% 50%", alt: "Shafy filming on a phone while holding out sugar cane to an elephant's curled trunk" },
+    blocks: [
+      {
+        photo: {
+          src: "/photos/zoo-sign.jpg",
+          alt: "Shafy standing in front of the green Dehiwala Zoo Sri Lanka sign, with its Sinhala and Tamil lettering",
+          caption: "The entrance.",
+        },
+      },
+      {
+        photo: {
+          src: "/photos/zoo-through-the-trees.jpg", focus: "62% 50%",
+          alt: "Shafy, seen from behind, photographing a large animal through a screen of trees",
+          caption: "Looking through the trees.",
+        },
+      },
+      { text: "Some of the animals could be fed by hand." },
+      {
+        photo: {
+          src: "/photos/zoo-elephant.jpg",
+          alt: "Shafy filming on a phone while holding out sugar cane to an elephant's curled trunk",
+          caption: "Sugar cane for an elephant.",
+        },
+      },
+      {
+        photo: {
+          src: "/photos/zoo-macaw-hand.jpg", focus: "65% 40%",
+          alt: "An outstretched hand reaching up towards a red macaw on a branch",
+          caption: "A macaw comes in close.",
+        },
+      },
+      {
+        photo: {
+          src: "/photos/zoo-macaws.jpg", focus: "58% 50%",
+          alt: "Shafy holding up food to two red macaws perched on a branch",
+          caption: "Feeding the macaws.",
+        },
+      },
+      {
+        photo: {
+          src: "/photos/zoo-kangaroo.jpg", focus: "72% 50%",
+          alt: "Shafy looking back over one shoulder at the camera, with a kangaroo standing in the enclosure behind",
+          caption: "A kangaroo behind the fence.",
+        },
+      },
+      {
+        photo: {
+          src: "/photos/zoo-sign-close.jpg", focus: "57% 50%",
+          alt: "Shafy standing in front of the zoo's green wall and garden bed, below the words Sri Lanka",
+        },
+      },
+    ],
+  },
 ];
