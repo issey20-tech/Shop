@@ -12,10 +12,13 @@
 //
 // A photo looks like:
 //   { src: "/photos/my-photo.jpg", alt: "What's in the picture", caption: "Optional caption" }
-// Put the photo file in the photos/ folder first. Photos show at their own shape, uncropped.
+// Put the photo file in the photos/ folder first.
+// The story shows each photo full screen while the text scrolls over it. On phones,
+// landscape photos are cropped to fill the screen (they're also shown whole at the end).
 // alt:      a short description for people using screen readers. Always fill it in.
-// focus:    optional, for the cover only: which part to keep when the screen crops it,
+// focus:    optional: which part to keep when the screen crops the photo,
 //           e.g. "60% 50%" (across, down). Default "50% 50%", the middle.
+// Text blocks scroll over the photo that comes after them.
 
 export type Photo = {
   src: string;
@@ -47,7 +50,7 @@ export const entries: Entry[] = [
     blocks: [
       {
         photo: {
-          src: "/photos/abc-machapuchare.jpg",
+          src: "/photos/abc-machapuchare.jpg", focus: "48% 50%",
           alt: "Ibrahim in a red vest and blue beanie on the trail, with the snowy peak of Machapuchare behind him",
           caption: "Machapuchare, the Fishtail, from the trail.",
         },
@@ -55,7 +58,7 @@ export const entries: Entry[] = [
       { text: "The last part of the trek climbs into the Annapurna Sanctuary, a ring of snow-covered peaks with base camp at the bottom." },
       {
         photo: {
-          src: "/photos/abc-mirror-lake.jpg",
+          src: "/photos/abc-mirror-lake.jpg", focus: "56% 50%",
           alt: "Ibrahim with his hands behind his head next to the Annapurna Sanctuary Mirror Lake sign, with a prayer wheel and snowy mountains behind",
           caption: "Mirror Lake (Tolyong), 3,980 m.",
         },
@@ -68,7 +71,7 @@ export const entries: Entry[] = [
             caption: "Old stone walls in the sanctuary.",
           },
           {
-            src: "/photos/abc-resting.jpg",
+            src: "/photos/abc-resting.jpg", focus: "57% 50%",
             alt: "Ibrahim lying back in dry golden grass in the sun, eyes closed, next to his backpack",
             caption: "A rest in the sun.",
           },
@@ -76,7 +79,7 @@ export const entries: Entry[] = [
       },
       {
         photo: {
-          src: "/photos/abc-group.jpg",
+          src: "/photos/abc-group.jpg", focus: "40% 50%",
           alt: "A group selfie of seven trekkers smiling and making peace signs on the trail, with a snowy mountain behind",
           caption: "The group.",
         },
@@ -96,7 +99,7 @@ export const entries: Entry[] = [
       },
       {
         photo: {
-          src: "/photos/abc-cloud.jpg",
+          src: "/photos/abc-cloud.jpg", focus: "45% 50%",
           alt: "A selfie in a blue jacket and striped scarf among large grey rocks, with cloud coming in behind",
           caption: "Cloud coming in over the rocks.",
         },

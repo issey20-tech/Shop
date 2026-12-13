@@ -5,7 +5,7 @@ import { createContext, useCallback, useContext, useEffect, useRef, useState, ty
 
 export type ViewerPhoto = { src: string; alt: string; caption?: string; width: number; height: number; blur: string };
 
-const OpenContext = createContext<(i: number) => void>(() => {});
+export const OpenContext = createContext<(i: number) => void>(() => {});
 
 // Wraps an entry so any photo in it can open full screen.
 export function Lightbox({ photos, children }: { photos: ViewerPhoto[]; children: ReactNode }) {

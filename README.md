@@ -8,7 +8,7 @@ You can do all of this in GitHub from a phone browser. Each commit rebuilds the 
 
 1. **Photos**: upload them to the `photos/` folder, straight from your phone. No need to resize: before each build, `scripts/photos.mjs` makes web-sized copies, turns them the right way up and removes hidden data such as GPS location. Only those copies are published; the originals in `photos/` never are.
 2. **Story**: in `src/data/entries.ts`, copy the existing entry and change it. `blocks` lists what appears from top to bottom: a paragraph of text, one photo, or two photos side by side. Point each photo at its file, e.g. `src: "/photos/my-photo.jpg"`, and write a short `alt` description for people using screen readers.
-3. **Cover**: `cover` is the full-screen photo at the top. If the screen crops off the important part, set `focus`, e.g. `"60% 50%"`.
+3. **Cover**: `cover` is the full-screen photo at the top. Every photo in a story is shown full screen as you scroll, and text scrolls over the photo that follows it. If a screen crops off the important part of a photo, set its `focus`, e.g. `"60% 50%"` (across, down).
 
 ## Your details
 
