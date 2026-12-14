@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Postmark } from "@/components/Postmark";
 import { editionUrl, island, mountain } from "@/lib/editions";
-import { allEntries, entryPhotos, photoInfo, type Entry } from "@/lib/journal";
+import { allEntries, entryPhotos, formatDate, photoInfo, type Entry } from "@/lib/journal";
 import { site } from "@/site.config";
 import "@fontsource-variable/fraunces/full-italic.css";
 import "./covers.css";
@@ -37,6 +37,7 @@ function StoryCover({entry, number}: {entry: Entry; number: number}) {
         <span>{String(number).padStart(2,"0")}</span>
         {nepal ? "Nepal" : islands ? "Indian Ocean" : entry.place}
       </p>
+      <p className="cover-meta">{formatDate(entry.date, "short")}<i aria-hidden="true"/>{entryPhotos(entry).length} photographs</p>
       <h2 id={entry.slug}>{title}</h2>
       <div className="editions">
         {(["en", "dv"] as const).map(lang => {

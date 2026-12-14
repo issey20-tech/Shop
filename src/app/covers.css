@@ -79,6 +79,23 @@
   text-shadow:0 1px 7px #0008;
 }
 .folio span {font:italic 390 22px/1.1 var(--serif);letter-spacing:.005em;gap:16px}
+/* Month and photo count, top right of each cover. */
+.cover-meta {
+  position:absolute;
+  top:calc(var(--pad)*.78);
+  right:var(--pad);
+  display:flex;
+  align-items:center;
+  gap:10px;
+  min-height:24px;
+  color:var(--paper);
+  font-size:11px;
+  font-weight:550;
+  letter-spacing:.2em;
+  text-transform:uppercase;
+  text-shadow:0 1px 7px #0008;
+}
+.cover-meta i {width:3px;height:3px;border-radius:50%;background:#ffdca9}
 .folio span::after {content:"";height:1px;width:clamp(24px,3vw,64px);background:#ffedcf}
 .story-cover h2 {
   font:340 min(6.21vw,10.3svh)/.97 var(--serif);
@@ -140,6 +157,11 @@
       radial-gradient(ellipse 72% 54% at 9% 72%,#061328c9,transparent);
   }
   .story-cover.islands > img {object-position:58% 15%}
+  .story-cover.islands::before {
+    background:linear-gradient(180deg,#021811c4,transparent 27%,transparent 42%,#04110857 59%,#040f0bf2 100%),
+      linear-gradient(46deg,#041c16ac,transparent 47%);
+  }
+  .cover-meta {font-size:9px;gap:7px;letter-spacing:.16em;min-height:20px;left:var(--pad);right:auto;top:calc(var(--pad)*.78 + 30px);text-shadow:0 0 3px #000a,0 1px 10px #000c}
   .story-cover h2 {font-size:min(12.4vw,6.7svh)}
   .folio {font-size:9px;gap:10px}
   .folio span {font-size:18px;gap:10px}
